@@ -117,16 +117,24 @@ function externalLink(href, label, trackingKey, primary = false) {
   return link;
 }
 
+function arxivHtmlUrl(paper) {
+  const match = /\/abs\/([^/?#]+)/.exec(text(paper.url) || "");
+  const id = match ? match[1] : text(paper.arxiv_id);
+  return id ? `https://arxiv.org/html/${id}` : "";
+}
+
 function createActionLinks(paper) {
   const links = element("div", "detail-links");
   const entries = [
     ["url", t("paperPage"), "paper_link_url"],
+    arxivHtmlUrl(paper) ? [null, t("readHtml"), "paper_link_html"] : null,
     ["pdf", t("readPdf"), "paper_link_pdf"],
-  ];
+  ].filter(Boolean);
   let hasPrimary = false;
   for (const [key, label, trackingKey] of entries) {
-    if (!paper[key]) continue;
-    links.append(externalLink(paper[key], label, trackingKey, !hasPrimary));
+    const href = key ? paper[key] : arxivHtmlUrl(paper);
+    if (!href) continue;
+    links.append(externalLink(href, label, trackingKey, !hasPrimary));
     hasPrimary = true;
   }
   const repos = [...new Set([].concat(paper.github || []).filter(Boolean))];
