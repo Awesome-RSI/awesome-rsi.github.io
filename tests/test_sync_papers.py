@@ -123,6 +123,17 @@ class ParsePaperMarkdownTest(unittest.TestCase):
         self.assertEqual(list(paper["notes"]), ["公开小节", "含示例代码"])
         self.assertIn("<!-- private -->", paper["notes"]["含示例代码"])
 
+    def test_extracts_first_public_cover_image(self):
+        paper = parse_paper_markdown(self.write_paper(
+            '---\ntitle: "T"\n---\n'
+            '\n## 内部图 <!-- private -->\n\n![[secret.png]]\n'
+            '\n## 公开图\n\n```\n![[code.png]]\n```\n\n![[Pasted image 2026.png]]\n'
+        ))
+        self.assertEqual(
+            paper["cover_image"],
+            "papers-markdown/static/Pasted%20image%202026.png",
+        )
+
     def test_rejects_duplicate_h2_titles(self):
         with self.assertRaisesRegex(SyncError, "重复"):
             parse_paper_markdown(self.write_paper(

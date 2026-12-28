@@ -192,7 +192,7 @@ function appendInlineMarkdown(container, value, options = {}) {
       container.append(code);
     } else if (token.startsWith("**")) {
       const strong = document.createElement("strong");
-      strong.textContent = token.slice(2, -2);
+      appendInlineMarkdown(strong, token.slice(2, -2), options);
       container.append(strong);
     } else if (token.startsWith("$")) {
       container.append(createMathElement(token.slice(1, -1), false));

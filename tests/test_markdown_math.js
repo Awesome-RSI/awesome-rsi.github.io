@@ -113,6 +113,17 @@ test("renders superscripts, greek letters, and relations", () => {
   assert.match(math.innerHTML, /≥/);
 });
 
+test("renders inline $...$ inside bold text", () => {
+  const result = render("1. **把“研究者 $R$ ”和“被优化的目标 $T$ ”分开**");
+  const strong = descendants(result, "strong")[0];
+  assert.ok(strong);
+  assert.doesNotMatch(strong.textContent, /\$/);
+  const maths = descendants(result, "span").filter((node) => /(^|\s)math(\s|$)/.test(node.className || ""));
+  assert.equal(maths.length, 2);
+  assert.match(maths[0].innerHTML, /^R$/);
+  assert.match(maths[1].innerHTML, /^T$/);
+});
+
 test("leaves fenced code with dollar signs untouched", () => {
   const result = render("```\nprice = $100 + $200\n```\n\n以及 $x$ 行内。");
   assert.match(descendants(result, "code")[0].textContent, /\$100 \+ \$200/);

@@ -9577,6 +9577,92 @@
     "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
+    "title": "History-Aware and Scope-Constrained Skill Evolution for Coding Agents",
+    "nickname": "EvoGraph",
+    "authors": [
+      "Xuyang Zheng",
+      "Zhonghao Jiang",
+      "Zhongxin Liu",
+      "Tao Jiang",
+      "Jianfeng Chen",
+      "Shuiguang Deng"
+    ],
+    "institutions": [
+      "Zhejiang University",
+      "Ant Group"
+    ],
+    "year": 2026,
+    "published_at": "2026-12-17T15:13:11Z",
+    "venue": "ICLR 2027",
+    "publication_status": "accepted",
+    "abstract": "Large language model (LLM)-based coding agents have made substantial progress in automated software engineering, and recent studies further enable them to accumulate reusable knowledge from completed task trajectories. However, as code repositories continuously evolve, accumulated knowledge may become outdated or even mislead agents on new tasks, making it necessary for knowledge to evolve alongside the repository. Existing knowledge self-evolution methods typically update knowledge based on its current state and newly acquired experience, overlooking both the history of successive updates and the scope within which knowledge remains applicable. This leads to knowledge degeneration as repeated updates make knowledge increasingly redundant or overly task-specific, and cross-repository contamination as repository-specific experience is inappropriately used to modify knowledge beyond its applicable scope. To address these limitations, we propose EvoGraph, a history-aware and scope-constrained framework for knowledge self-evolution in coding agents that represents reusable knowledge as skills. To mitigate knowledge degeneration, EvoGraph maintains an Evolution History Graph (EHG) that preserves historical skill versions and their revision, derivation, and consolidation relations, enabling proposed updates to be assessed against earlier versions and evolution-related skills. To reduce cross-repository contamination, the EHG further records the repository scope of each skill, based on which EvoGraph constrains both skill retrieval and skill updates, restricting inappropriate knowledge reuse and modification across repositories. Experiments on SWE-bench Verified and Pro with Qwen3.6-27B, GPT-5 mini, DeepSeek-V4-Flash, and GPT-6-Luna show that EvoGraph achieves average relative improvements of 6.90%-14.04% in resolution rate over all baselines across the four models.",
+    "abstract_zh": "基于大语言模型的编码智能体在自动化软件工程中进展显著，近期研究进一步让它们从已完成任务轨迹中积累可复用知识。然而随着代码仓库持续演进，已积累的知识可能过时甚至误导新任务，因此知识需要随仓库共同演化。现有知识自演化方法通常只根据知识当前状态和新经验进行更新，忽略了历次更新历史以及知识的适用范围，导致两类问题：一是反复更新使知识变得冗余或过度针对特定任务（知识退化）；二是某仓库的专属经验被不恰当地用于修改超出其适用范围的知识（跨仓库污染）。为此作者提出 EvoGraph，一个面向编码智能体、以技能（skill）为载体、具备历史感知与范围约束的知识自演化框架。EvoGraph 维护演化历史图（EHG），保留历史技能版本及其修订（revision）、派生（derivation）和合并（consolidation）关系，使新提出的更新能与早期版本及相关演化技能对照；同时记录每条技能的仓库适用范围，并据此约束技能检索与更新。在 SWE-bench Verified 和 Pro 上，使用 Qwen3.6-27B、GPT-5 mini、DeepSeek-V4-Flash 和 GPT-6-Luna 四种骨干模型实验，EvoGraph 的解决率相对所有基线平均提升 6.90%–14.04%。",
+    "summary_zh": "EvoGraph 的核心是：**把可复用技能存成一张带版本历史和适用仓库范围的图（EHG），而不是只会原地覆盖的扁平列表**；检索时按仓库范围与图关系找当前可用的活跃版本，维护时对照历史版本决定“跳过、修改还是新建”，避免技能越学越碎、越学越偏，或把某个仓库的经验误用到别的仓库。\n\n1. **EHG 节点与边：保留版本，不原地覆盖**\n   - 每个节点是一个技能版本，包含四元组：内容 $c(v)$（`SKILL.md` 指令及附带脚本/资源）、路由描述 $d(v)$（名称、描述、何时使用）、仓库范围 $\\sigma(v)$（`GENERAL` 通用或某个具体仓库）以及状态 $a(v)$（`ACTIVE` 活跃或 `INACTIVE` 非活跃）。只有活跃版本能被执行或编辑，非活跃版本保留用于查重与回溯。\n   - 有向边记录三种演化关系：`REVISION`（修订后新旧替换）、`CONSOLIDATION`（多个技能合并为一个）和 `DERIVATION`（派生出新技能但不替代原技能）。\n\n2. **受范围约束的技能检索（复用阶段）**\n   - **仓库级语义锚定**：只在当前仓库 $r$ 适用的子图 $G_t(r)$（范围是 `GENERAL` 或 $r$ 的版本及相互之间的边）里，按任务描述 $q$ 与路由描述 $d(v)$ 的 embedding 相似度取 Top-$N$ 作为语义锚点。\n   - **演化引导的候选扩展**：一跳扩展锚点的父、子、兄弟节点找回相关遗漏技能；沿 `REVISION` / `CONSOLIDATION` 边做“活跃版本替换解析”，把匹配到的非活跃旧版本映射到当前替代它的活跃版本（不走 `DERIVATION`，因为派生不等于替代）。\n   - **LLM 路由精选**：由 LLM 路由器结合任务描述与候选子图中的关系，从活跃候选里挑出最终加载给编码智能体的技能集合 $S_t$。智能体随后执行任务，产生轨迹 $\\tau_t$ 和测试反馈 $f_t$。\n\n3. **历史感知的技能维护（更新阶段）**\n   - 经验抽取器把轨迹 $\\tau_t$ 与测试反馈 $f_t$ 转成原子经验（附带轨迹步骤或代码证据引用）。维护子图在当前仓库范围 $G_t(r)$ 内由相关技能扩展并沿入边回溯历史版本构成。\n   - 技能编辑器把原子经验与活跃技能及历史版本对照后三选一：已被覆盖则 **skip**（跳过）；有证据支持的改进则 **update**（更新，旧版本转为非活跃并连 `REVISION` 边）；确属独立可复用能力才 **create**（新建），重复/合并情形走合并维护并连 `CONSOLIDATION` 边。整个过程在线进行，不需要单独的离线评测集做更新门禁。\n\n4. **结果与机制证据**\n   - 在 SWE-bench Verified / Pro × 4 个模型的 8 个设定下均取得最高解决率（最高相对提升 31.21%），平均相对所有基线提升 6.90%–14.04%。\n   - 知识库更紧凑：SWE-bench Pro 上最终活跃技能约 207–241 条，比 ReasoningBank 等基线少 9.10–11.86 倍；维护中大量执行的是 revise（433–489 次）和 skip（134–174 次）而非新建。跨仓库受污染技能调用占比从无范围约束变体的 83.78% 降到 3.85%（相对降低 95.4%）。",
+    "doi": "10.48550/arXiv.2612.28888",
+    "url": "https://arxiv.org/abs/2612.28888v1",
+    "pdf": "https://arxiv.org/pdf/2612.28888v1",
+    "research_directions": [
+      "Software Engineering",
+      "Artificial Intelligence"
+    ],
+    "arxiv_categories": [
+      "cs.AI",
+      "cs.CL",
+      "cs.SE"
+    ],
+    "arxiv_id": "2612.28888",
+    "citation_count": 0,
+    "citation_source": "OpenAlex",
+    "citation_checked_at": "2026-12-28T07:56:58Z",
+    "github": [
+      "https://github.com/xuanZH424/EvoGraph"
+    ],
+    "rsi_taxonomy": {
+      "artifact": [
+        "Non-parametric",
+        "Skill"
+      ],
+      "mode": [
+        "Online"
+      ],
+      "topology": [
+        "Graph"
+      ],
+      "selection": [
+        "Instance result"
+      ],
+      "updater": [
+        "Self"
+      ],
+      "source": [
+        "Environment"
+      ],
+      "feedback": [
+        "Binary",
+        "Non-score"
+      ],
+      "frequency": [
+        "Trajectory"
+      ],
+      "scope": [
+        "Specialized"
+      ]
+    },
+    "metadata_sources": [
+      "pdf",
+      "arxiv",
+      "openalex"
+    ],
+    "extracted_at": "2026-12-28T07:56:58Z",
+    "notes": {
+      "创新点": "- **用一张统一的有向类型图同时编码“演化历史”和“仓库范围”**：不同于只给单个技能记修订日志的方法，EHG 同时显式建模跨技能的修订、合并与派生关系，让查重、防过度泛化收窄和版本替换解析都能沿图结构完成。\n- **把历史对照用于“编辑决策”而非只做事后记录**：维护时把当前技能连同祖先版本一起放进上下文，能识别“每一步改动看似合理、累计却把通用故障定位技能收窄到单个 API”这类渐进退化；非活跃旧版本还能防止把历史上已覆盖过的经验重新当成新能力 `create` 进去。\n- **检索与写入双向做仓库范围隔离**：不仅在生成/修改知识时打标签，还在检索入口就过滤其他仓库专属技能，并对非活跃匹配结果做图上的活跃版本解析，兼顾了“找得到对应技能”和“不跨仓库误用”。\n- **不依赖额外评测集的轻量在线演化**：技能更新不需要为每个候选变体跑独立验证 benchmark，而是靠执行轨迹证据、历史对照和范围约束控制质量，开销和工程侵入性较低。",
+      "局限性": "- **适用范围约束是软性的文本/元数据约束，不是隔离保证**：作者实验里剩余 3.85% 的受污染调用全部来自标记为 `GENERAL` 的通用技能——它们虽然通过范围过滤，正文里却举例引用了特定仓库的接口与契约。这说明“通用 vs 仓库专属”的标注和路由描述质量高度依赖 LLM 自觉，仓库范围标签本身挡不住例子里的跨仓库泄漏。\n- **不做独立验证门禁，更新错误可能直接进入知识库**：为了在线低成本，技能修改主要凭 LLM 编辑器对照历史判断；虽然附录报告了证据引用减少无依据修改、能力回退有限，但缺乏硬性测试回归验证时，低概率的错误修订仍会沉淀并沿 `REVISION` 链影响后续版本。\n- **评估场景集中在 SWE-bench 类仓库 issue 修复**：SWE-bench Verified / Pro 都是 Python 开源仓库的缺陷修复任务，且仓库相对成熟、任务分布相近。“通用 vs 仓库专属”二值划分能否推广到多语言、强领域框架差异大或频繁重构的工业代码库，证据还不充分。\n- **“不随仓库代码自动演化”的边界**：论文解决的是积累的技能随经验更新而不过时，但仓库自身的 API/契约发生变化时，系统主要靠新任务失败轨迹触发经验抽取来修正旧技能，并没有把仓库代码 diff 直接作为一等触发信号（不同于专门吃 release patch 的 Repo2Skill-Evo）。\n- **历史遍历与上下文开销随演化轮数增长**：每次维护和检索都要做图扩展与多代祖先回溯，节点与边持续增长后，候选子图构建、LLM 路由和编辑器上下文的 token 成本会增加，论文对超长周期（数千任务以上）下的效率与扩展性验证有限。",
+      "下一步工作": "1. **给技能更新补上轻量回归验证**：结合仓库已有测试或从历史任务派生的快速探针（类似 practice probes），对高影响更新或通用技能的修改做选择性回归检查，在不回到全量 benchmark 高成本的前提下兜住错误修订。\n2. **细化仓库范围模型**：从 `GENERAL` / 单仓库二值范围扩展为多级范围（语言、框架、组织内共享库、仓库族），并对技能正文中的示例代码做仓库特定符号/API 检测，解决通用技能举例夹带私有契约的问题。\n3. **把仓库代码变更纳入触发信号**：将提交 diff、接口废弃与依赖升级直接作为技能失效/修订的触发器，主动巡检受影响的技能子图，而不是只等智能体在新任务里踩坑后再被动学习。\n4. **验证跨语言与更长周期的可扩展性**：在 JS/TS、Java、Go 等多语言以及上万任务流式设定下评估 EHG 图规模、祖先回溯深度和路由延迟，探索对冷僻历史节点的分层归档。"
+    },
+    "slug": "history-aware-and-scope-constrained-skill-evolution-for-coding-agents",
+    "markdown_updated_at": "2026-12-28T07:57:17Z"
+  },
+  {
     "title": "Huxley-Gödel Machine: Human-Level Coding Agent Development by an Approximation of the Optimal Self-Improving Machine",
     "nickname": "HGM",
     "authors": [
@@ -15585,8 +15671,9 @@
       "局限性": "框架设计比较严谨，但**实验完成度、证据广度和“递归自我改进”的实质程度**都有明显短板。\n\n这篇论文作为“评测协议与基准工程”是扎实的，最大的现实贡献是揭示了**原位提升不等于可迁移提升、平均提升之外还要看方差**；但把 Tier 2 协议写进标题和贡献点，容易让标题显得比实证结论更超前。当前证据更支持“技能/工作流层面的自我改进在部分长任务上有效且会过拟合”，还远不足以支持“递归自我改进已被验证”。\n\n### 一、标题主打 RSI，实证却只做到 SI\n- **Tier 2 RSI 没有任何实验结果**：双分支 DiD 协议虽然锁定了，但$\\Delta_{\\text{RSI}}$、多轮轨迹和留出集上的递归加速都尚未实测。因此目前的数据只能回答“自我改进是否有效”，不能回答标题中的核心问题——“递归自我改进是否发生”。\n- **Tier 1 实验本身也不完整**：Skills Evolve 缺少 Base 原位（in-task）结果，所以表 5(a) 只有 HyperAgents 和 Hill Climb 两个方法；所谓“10/10 原位提升、15 个中 13 个迁移提升”并不是三种方法在相同矩阵上的完整对照。\n- **没有验证多轮漂移与累积误差**：自我改进在第二轮之后可能出现技能膨胀、规则冲突、错误经验固化或对 $D_2$​ 的新过拟合，这些都需要真实的$R_0\\to R_1\\to R_2\\to\\cdots$ 轨迹才能判断。\n\n### 二、当前测到的“自我改进”较浅，不等同于模型自身进化\n\n- 三种外循环基线**全部冻结研究者的底层模型权重 $M_R$​** ，只修改文本技能/记忆 $M_R$​ 或工作流代码 $H_R$​ 。\n- 因此，现阶段验证的主要是“提示词经验蒸馏 + 流程/代码搜索”的收益。它与持续微调、强化学习或自我重写模型权重的自我演化有明显距离。\n- 协议虽然声称与算法无关，但“能接入权重演化”和“已经验证权重演化”是两回事。作者自己也把权重级演化及 $M_R,H_R,\\mathcal{M}_R$ 协同演化列为未来工作。\n\n### 三、基线选择与对照还不够充分\n\n- **Tier 1 只从一个中等偏弱基座出发**：只用 GLM 5.3 Flash 做 $R_0$​ ，它有较大提升空间。由此得出“演化后的中档系统能追平或超过静态前沿系统”，不能直接外推到强基座——强系统可能因天花板效应提升更小，也可能更容易出现负迁移。\n- **缺少等算力的“不演化”对照**：论文自己也承认还需要 compute-matched no-evolution controls。否则，外循环蒸馏后带来的收益，究竟来自“更好的可复用研究方法”，还是来自更充分的经验总结、额外推理预算或测试时策略变化，归因仍不够彻底。\n- **三种演化方法的搜索空间不同**：Skills Evolve 主要写建议性文本，HyperAgents/Hill Climb 会改代码和结构，更新强度和承诺程度不对等。JEV 上的差异（Skills Evolve 正迁移、结构搜索负迁移）可能部分源于这种干预强度差异，而不只是“蒸馏优于结构搜索”。\n\n### 四、“迁移”证据仍偏窄，任务覆盖有限\n\n- 每个家族只有 **1 个 Base + 1 个 Near**，本质上只测了 5 条近迁移路径；没有实证 Cross-Gap（跨领域、跨研究范式）迁移。\n- Near 往往只改变一个维度（如数学难度、数据规模或生物机制），其中有的距离其实不算远；而有些变化又很大（蛋白质稳定性→结合、检索→网页交互），导致 Δnear​ 在不同家族间难以直接比较。\n- Harness 任务的正向迁移幅度普遍较小且明显衰减（如 BioAnalysis 仅 +0.78 到 +1.84，DualBrain 上 Skills Evolve 仅 +0.27），说明不少改进仍紧耦合于特定执行环境，而不是通用的“研究能力”。\n- 跨任务归一化锚点尚未完全锁定，所以作者坚持按各任务原生分数报告。这避免了虚假综合分，但也意味着“某系统整体更强”很难严格量化。\n### 五、统计、基线与审计仍有噪声和漏洞\n\n- **Tier 0 存在模型回退（fallback）异常**：表 4 中 Opus 5.5* 的部分异常分数被作者归因于评测时触发了模型 fallback。这说明观测到的系统状态并未完全受控；对自改进评测而言，底层模型或外部服务漂移会直接破坏快照可比性。\n- 除 JEV 的 8 次重复外，不少任务看起来仍依赖单次或少量内循环轨迹；2–8 小时长任务本身随机性大，$\\Delta_{\\text{RSI}}$​ 未来还会叠加两轮相减的方差，显著性检验与所需重复次数并未得到验证。\n- **公开测试集隔离依赖 LLM 审计**：两个 LLM 后训练任务能看到公开测试输入，防泄漏主要靠事后 4 个评审检查轨迹。LLM 评审可能漏掉隐蔽的数据记忆、间接标签构造或合规边缘行为，而且 10 个任务中只有 6 个做了策略审计，其余 4 个依赖物理隔离与可选审计。\n\n### 六、成本与可复现门槛很高\n\n一次完整对比要跑 6 个系统 × 10 个长任务，外加多轮演化、多试验重复和失败重测，涉及 H100 GPU 时长及多个闭源前沿模型服务。虽然框架开源、容器固定了环境，但**前沿 API 模型的内部版本漂移、服务限流和昂贵算力**仍会让第三方难以精确复现。",
       "下一步工作": "先用严格对照把 Tier 2 跑出来，再扩大基座和权重级演化范围，最后补齐远迁移、联合优化与成本核算——其中第一步决定这篇论文能否真正从“SI 基准”支撑起“RSI 基准”的定位。\n\n结合论文第 6 节明确列出的路线图，以及当前实验暴露出的缺口，下一步工作可以归纳为以下几条主线：\n1. 最优先：补齐 Tier 1 和 Tier 2 的实证闭环\n2. 从“改技能和流程”推进到“改模型权重与协同演化”\n3. 补强基座广度、算力对照与混合演化策略\n4. 扩展迁移距离、任务类型与联合优化场景\n5. 完善成本核算、统计效力与长期治理"
     },
+    "cover_image": "papers-markdown/static/Pasted%20image%2020261228164631.png",
     "slug": "rsi-compass-an-extensible-framework-for-evaluating-autonomous-research-self-improvement-and-recursive-self-improvement",
-    "markdown_updated_at": "2026-12-28T07:46:32Z"
+    "markdown_updated_at": "2026-12-28T16:52:17+09:00"
   },
   {
     "title": "RSIAgent: Autonomous Exploration for Recursive Self-improvement in New Environments",
@@ -18966,6 +19053,7 @@
       "局限性": "框架解释力较强，但操作化、实证验证和长期递归证据仍然不足。\n\n毕竟是综述，讨论了“如何用一套共同语言理解 RSI”，但在“如何严格测量 RSI、证明持续复合改进，以及可靠地实现通用 RSI”方面还需后续研究。",
       "下一步工作": "论文第 7 节将下一步工作归纳为 五个开放问题。长期评估、基础设施、跨域泛化、安全控制、人机协同。\n\n### 1. 长周期、真实世界的评估\n\n不能只测试一次修改是否提高基准分数，而要观察系统在**不断变化的任务、目标、预算、工具和环境中**，经过多轮自我修改后是否仍然提升：\n\n- 可靠性与鲁棒性；\n- 实际效用；\n- 原有能力是否保留；\n- 改进机制本身是否变得更好。\n\n核心问题是：**短期收益能否转化为长期、可持续的改进。**\n\n### 2. 构建可观察、可扩展、可修改的训练与推理基础设施\n\nRSI 系统需要以智能体容易读取和操作的方式，统一表示：\n\n- 执行轨迹与训练记录；\n- 验证结果与版本历史；\n- 计算及资源消耗。\n\n这样才能让智能体**观察、复现、比较并安全地修改改进过程**。换句话说，不仅要让系统能改，还要让它“看得清自己为什么成功或失败、过去改过什么”。\n\n### 3. 从有界 RSI 走向通用 RSI\n\n需要让改进机制能够跨任务和跨领域迁移，而不是只在固定基准上有效。\n同时，还要避免把某领域有效的策略机械套用到不适用的领域。因此，关键不是简单复制修改规则，而是让系统学会判断：**哪些改进知识可以迁移，哪些必须针对新环境重新学习。**\n\n### 4. 保证递归自我修改的安全性与可控性\n\n未来系统需要把“能力组件可以修改”与“治理组件必须受到保护”区分开，并配套：\n\n- 更严格的修改前验证；\n- 持续运行监控；\n- 可回滚版本；\n- 安全警报与事件日志；\n- 必要的人工审查。\n\n核心挑战是：**既保留自我改进能力，又防止系统绕过约束、破坏评估或积累不可逆风险。**\n\n### 5. 推动人类专家与智能体协同改进\n\n在高风险、高价值应用中，不应简单追求完全排除人类，而应研究：\n\n- 何时主动邀请专家介入；\n- 采用什么交互形式最有效；\n- 如何向专家提供可解释的证据；\n- 如何把专家反馈转化为可复用、可持久化的改进资源。\n\n这意味着人的角色可以从“逐步操作系统”转向**提供判断、治理边界和高价值反馈**。"
     },
+    "cover_image": "papers-markdown/static/Pasted%20image%2020261223184622.png",
     "slug": "the-path-to-recursive-self-improving-agents-foundation-framework-and-future-directions",
     "markdown_updated_at": "2026-12-23T19:28:32+09:00",
     "faqs": [

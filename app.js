@@ -230,9 +230,13 @@ function renderStats() {
 }
 
 function loadPaperCovers() {
-  // FAQ 配图已在同步阶段解析进 papers.json，直接取每篇论文第一个问题的第一张图
+  // 优先用论文正文第一张图（同步阶段写入 cover_image），缺失时回退到 FAQ 第一张配图
   const covers = new Map();
   for (const paper of state.papers) {
+    if (paper.cover_image) {
+      covers.set(paperKey(paper), { src: new URL(paper.cover_image, window.location.href).href, alt: "" });
+      continue;
+    }
     for (const entry of paper.faqs || []) {
       const baseUrl = faqBaseUrl(entry);
       for (const question of entry.questions) {

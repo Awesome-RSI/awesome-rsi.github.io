@@ -13,11 +13,13 @@
 import argparse
 import json
 import os
+import posixpath
 import re
 import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath, PureWindowsPath
+from urllib.parse import quote, unquote
 
 SITE_URL = "https://awesome-rsi.github.io"
 
@@ -34,7 +36,7 @@ FIELDS = (
     "research_keywords", "arxiv_categories", "arxiv_id", "citation_count",
     "citation_source", "citation_checked_at", "github", "rsi_taxonomy",
     "collection_metadata", "metadata_sources", "extracted_at", "warnings",
-    "notes",
+    "notes", "cover_image",
 )
 
 STRING_FIELDS = {
@@ -457,6 +459,45 @@ def validate_paper(meta, path):
     return paper
 
 
+IMAGE_TOKEN_RE = re.compile(r"!\[\[([^\]\n]+)\]\]|!\[([^\]\n]*)\]\(([^)\n]+)\)")
+
+
+def first_cover_image(sections):
+    """按正文顺序找第一张公开图片，返回站点根目录相对 URL（或原外链）。"""
+    for section_content in sections.values():
+        fence = None
+        for line in section_content.split("\n"):
+            if fence:
+                if is_fence_end(line, fence):
+                    fence = None
+                continue
+            opening = parse_fence(line)
+            if opening:
+                fence = opening
+                continue
+            match = IMAGE_TOKEN_RE.search(line)
+            if not match:
+                continue
+            if match.group(1) is not None:
+                source = match.group(1).split("|")[0].strip()
+            else:
+                destination = match.group(3).strip()
+                if destination.startswith("<") and ">" in destination:
+                    source = destination[1:destination.index(">")]
+                else:
+                    source = destination.split()[0] if destination.split() else ""
+            if not source:
+                continue
+            if source.startswith(("https://", "http://")):
+                return source
+            if "/" not in source:
+                path = posixpath.join("papers-markdown", "static", source)
+            else:
+                path = posixpath.normpath(posixpath.join("papers-markdown", source))
+            return quote(unquote(path), safe="/")
+    return ""
+
+
 def parse_paper_markdown(path):
     content = path.read_text(encoding="utf-8").replace("\r\n", "\n").replace("\r", "\n")
     match = FRONT_MATTER_RE.match(content)
@@ -481,6 +522,9 @@ def parse_paper_markdown(path):
             notes[title] = content
     if notes:
         paper["notes"] = notes
+    cover_image = first_cover_image(sections)
+    if cover_image:
+        paper["cover_image"] = cover_image
     extra_titles = [title for title in notes if title not in TEMPLATE_SECTION_TITLES]
     if extra_titles:
         print(f"提示: {path.name} 含非模板小节 {extra_titles}，已发布到 notes（加 <!-- private --> 可设为私有）")
