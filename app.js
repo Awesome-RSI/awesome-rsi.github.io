@@ -1,5 +1,5 @@
 const PAGE_SIZE = 20;
-const state = { papers: [], covers: new Map(), query: "", year: "", venue: "", tag: "", topVenueOnly: false, githubOnly: false, sort: "recently_updated", page: 1 };
+const state = { papers: [], covers: new Map(), query: "", year: "", venue: "", tag: "", topVenueOnly: false, githubOnly: false, evalOnly: false, sort: "recently_updated", page: 1 };
 
 const elements = {
   list: document.querySelector("#papers"),
@@ -48,12 +48,18 @@ function dateValue(paper, field) {
   return Number.isNaN(timestamp) ? 0 : timestamp;
 }
 
+function isEvalPaper(paper) {
+  const title = `${text(paper.title)} ${text(paper.nickname)}`.replace(/evaluation[- ]free/gi, "");
+  return /bench|evaluat|\bassessment\b|\bhow well\b/i.test(title);
+}
+
 function filteredPapers() {
   const query = state.query.toLocaleLowerCase();
   return state.papers
     .filter((paper) => !state.year || publicationYear(paper) === state.year)
     .filter((paper) => !state.venue || paper.venue === state.venue)
     .filter((paper) => !state.topVenueOnly || venueInfo(paper.venue).kind === "top")
+    .filter((paper) => !state.evalOnly || isEvalPaper(paper))
     .filter((paper) => !state.tag || tagsOf(paper).includes(state.tag))
     .filter((paper) => !state.githubOnly || paper.github)
     .filter((paper) => {
@@ -290,6 +296,7 @@ document.querySelector("#venue-filter").addEventListener("change", (event) => { 
 document.querySelector("#tag-filter").addEventListener("change", (event) => { state.tag = event.target.value; resetAndRender(); trackFilter("tag", event.target.value); });
 document.querySelector("#top-venue-only").addEventListener("change", (event) => { state.topVenueOnly = event.target.checked; resetAndRender(); trackFilter("top_venue_only", String(event.target.checked)); });
 document.querySelector("#github-only").addEventListener("change", (event) => { state.githubOnly = event.target.checked; resetAndRender(); trackFilter("github_only", String(event.target.checked)); });
+document.querySelector("#eval-only").addEventListener("change", (event) => { state.evalOnly = event.target.checked; resetAndRender(); trackFilter("eval_only", String(event.target.checked)); });
 document.querySelector("#sort").addEventListener("change", (event) => {
   state.sort = event.target.value;
   resetAndRender();

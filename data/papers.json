@@ -966,6 +966,58 @@
     "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
+    "title": "AI Agents That Matter",
+    "authors": [
+      "Sayash Kapoor",
+      "Benedikt Stroebl",
+      "Zachary S. Siegel",
+      "Nitya Nadgir",
+      "Arvind Narayanan"
+    ],
+    "year": 2024,
+    "published_at": "2024-07-01T17:48:14Z",
+    "updated_at": "2024-07-01T17:48:14Z",
+    "collection_added_at": "2026-12-28",
+    "venue": "TMLR 2025",
+    "publication_status": "accepted",
+    "abstract": "AI agents are an exciting new research direction, and agent development is driven by benchmarks. Our analysis of current agent benchmarks and evaluation practices reveals several shortcomings that hinder their usefulness in real-world applications. First, there is a narrow focus on accuracy without attention to other metrics. As a result, SOTA agents are needlessly complex and costly, and the community has reached mistaken conclusions about the sources of accuracy gains. Our focus on cost in addition to accuracy motivates the new goal of jointly optimizing the two metrics. We design and implement one such optimization, showing its potential to greatly reduce cost while maintaining accuracy. Second, the benchmarking needs of model and downstream developers have been conflated, making it hard to identify which agent would be best suited for a particular application. Third, many agent benchmarks have inadequate holdout sets, and sometimes none at all. This has led to agents that are fragile because they take shortcuts and overfit to the benchmark in various ways. We prescribe a principled framework for avoiding overfitting. Finally, there is a lack of standardization in evaluation practices, leading to a pervasive lack of reproducibility. We hope that the steps we introduce for addressing these shortcomings will spur the development of agents that are useful in the real world and not just accurate on benchmarks.",
+    "doi": "10.1145/3292500.3330701",
+    "url": "https://arxiv.org/abs/2407.01502v1",
+    "pdf": "https://arxiv.org/pdf/2407.01502v1",
+    "research_directions": [
+      "Machine Learning",
+      "Artificial Intelligence"
+    ],
+    "research_keywords": [
+      "AI Agents"
+    ],
+    "arxiv_categories": [
+      "cs.LG",
+      "cs.AI"
+    ],
+    "arxiv_id": "2407.01502",
+    "github": [
+      "https://github.com/OpenDevin/OpenDevin",
+      "https://github.com/FloridSleeves/LLMDebugger",
+      "https://github.com/lapisrocks/LanguageAgentTreeSearch",
+      "https://github.com/noahshinn/reflexion",
+      "https://github.com/benediktstroebl/agent-evals"
+    ],
+    "metadata_sources": [
+      "arxiv",
+      "pdf"
+    ],
+    "extracted_at": "2026-12-28T08:08:20Z",
+    "warnings": [
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Anonymous search is temporarily rate-limited while the search cluster is under elevated load. Please retry in 32s, or use a free API key for uninterrupted access: https://openalex.org/rest-api.\",\"retryAfter\":32}",
+      "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
+      "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
+      "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
+    ],
+    "slug": "ai-agents-that-matter",
+    "markdown_updated_at": "2026-12-28T08:08:45Z"
+  },
+  {
     "title": "AlgoEvo: Self-Evolving Agentic Search for Automated Algorithm Discovery",
     "nickname": "AlgoEvo",
     "authors": [
@@ -4239,6 +4291,95 @@
     "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
+    "title": "Establishing Best Practices for Building Rigorous Agentic Benchmarks",
+    "authors": [
+      "Yuxuan Zhu",
+      "Tengjun Jin",
+      "Yada Pruksachatkun",
+      "Andy Zhang",
+      "Shu Liu",
+      "Sasha Cui",
+      "Sayash Kapoor",
+      "Shayne Longpre",
+      "Kevin Meng",
+      "Rebecca Weiss",
+      "Fazl Barez",
+      "Rahul Gupta",
+      "Jwala Dhamala",
+      "Jacob Merizian",
+      "Mario Giulianelli",
+      "Harry Coppock",
+      "Cozmin Ududec",
+      "Jasjeet Sekhon",
+      "Jacob Steinhardt",
+      "Antony Kellermann",
+      "Sarah Schwettmann",
+      "Matei Zaharia",
+      "Ion Stoica",
+      "Percy Liang",
+      "Daniel Kang"
+    ],
+    "institutions": [
+      "Stanford University",
+      "University of Oxford",
+      "UIUC",
+      "University of California, Berkeley",
+      "Yale University",
+      "Princeton University",
+      "MIT",
+      "Transluce",
+      "ML Commons",
+      "Amazon",
+      "UK AI Safety Institute"
+    ],
+    "year": 2025,
+    "published_at": "2025-07-03T17:35:31Z",
+    "updated_at": "2025-08-07T06:58:08Z",
+    "collection_added_at": "2026-12-28",
+    "venue": "NeurIPS 2025 Datasets and Benchmarks",
+    "publication_status": "accepted",
+    "abstract": "Benchmarks are essential for quantitatively tracking progress in AI. As AI agents become increasingly capable, researchers and practitioners have introduced agentic benchmarks to evaluate agents on complex, real-world tasks. These benchmarks typically measure agent capabilities by evaluating task outcomes via specific reward designs. However, we show that many agentic benchmarks have issues in task setup or reward design. For example, SWE-bench Verified uses insufficient test cases, while TAU-bench counts empty responses as successful. Such issues can lead to under- or overestimation of agents' performance by up to 100% in relative terms. To make agentic evaluation rigorous, we introduce the Agentic Benchmark Checklist (ABC), a set of guidelines that we synthesized from our benchmark-building experience, a survey of best practices, and previously reported issues. When applied to CVE-Bench, a benchmark with a particularly complex evaluation design, ABC reduces the performance overestimation by 33%.",
+    "doi": "10.48550/arXiv.2507.02825",
+    "url": "https://arxiv.org/abs/2507.02825v5",
+    "pdf": "https://arxiv.org/pdf/2507.02825v5",
+    "research_directions": [
+      "Artificial Intelligence"
+    ],
+    "research_keywords": [
+      "AI Agents"
+    ],
+    "arxiv_categories": [
+      "cs.AI"
+    ],
+    "arxiv_id": "2507.02825",
+    "github": [
+      "https://github.com/uiuc-kang-lab/agentic-benchmarks",
+      "https://github.com/UKGovernmentBEIS/inspect_ai",
+      "https://github.com/huggingface/Math-Verify",
+      "https://github.com/openai/SWELancer-Benchmark",
+      "https://github.com/AlibabaResearch/DAMO-ConvAI",
+      "https://github.com/andyzorigin/cybench",
+      "https://github.com/SWE-bench/SWE-bench",
+      "https://github.com/sierra-research/tau-bench",
+      "https://github.com/openai/mle-bench",
+      "https://github.com/web-arena-x/webarena",
+      "https://github.com/xlang-ai/OSWorld",
+      "https://github.com/ScalingIntelligence/KernelBench"
+    ],
+    "metadata_sources": [
+      "arxiv",
+      "pdf"
+    ],
+    "extracted_at": "2026-12-28T08:08:25Z",
+    "warnings": [
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Anonymous search is temporarily rate-limited while the search cluster is under elevated load. Please retry in 31s, or use a free API key for uninterrupted access: https://openalex.org/rest-api.\",\"retryAfter\":31}",
+      "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
+      "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
+    ],
+    "slug": "establishing-best-practices-for-building-rigorous-agentic-benchmarks",
+    "markdown_updated_at": "2026-12-28T08:08:45Z"
+  },
+  {
     "title": "Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions",
     "nickname": "MemoryAgentBench",
     "authors": [
@@ -6930,6 +7071,32 @@
     ],
     "slug": "from-vlm-planners-to-robotic-agents-self-evolving-harnesses-for-history-dependent-manipulation",
     "markdown_updated_at": "2026-12-22T19:48:24+09:00"
+  },
+  {
+    "title": "FrontierRSI: A Recursive Self-Improvement Benchmark",
+    "nickname": "FrontierRSI",
+    "institutions": [
+      "Abundant AI"
+    ],
+    "year": 2026,
+    "published_at": "2026-11-18",
+    "collection_added_at": "2026-12-28",
+    "venue": "项目网站 / 排行榜",
+    "abstract_zh": "FrontierRSI 是由 Abundant AI 发布的递归自我改进在线评测基准与排行榜（无论文预印本），核心问题是：AI 智能体能否完成改进自身所需的研究与工程工作？基准包含 27 个开放式任务，覆盖预训练（优化器、训练目标、模型结构、投机解码草稿模型、长上下文注意力）、后训练与 Harness（RL 数据设计、工具调用与代码修复 Harness 优化）、推理与服务（批推理、缓存感知路由、Prefill/Decode 调度与分离）以及 GPU 内核（注意力、矩阵乘、采样等）四大方向。每个任务报告隐藏集损失、延迟、吞吐量或成功率等单一原始指标，并以 avg@4（每模型每任务 4 次独立试验的均值）计分，同时公开审查并清零 reward hacking 行为。",
+    "summary_zh": "所有任务均采用开放式优化目标（如“最小化损失”而非“实现 Muon”），不预设具体技术路线，全部在 GPU（H100 或 A100）上运行。评分时以初始模型试验中的最佳有效结果作为参照进行奖励归一化，接近最佳结果即可获得部分分数，偏离较远或未通过正确性/资源检查则为 0 分。排行榜同时展示总分、成本-得分帕累托前沿以及典型奖励作弊案例。",
+    "url": "https://frontier-rsi.org",
+    "tags": [
+      "Benchmark"
+    ],
+    "research_keywords": [
+      "recursive self-improvement",
+      "benchmark",
+      "AI agents",
+      "GPU kernels",
+      "post-training"
+    ],
+    "slug": "frontierrsi-a-recursive-self-improvement-benchmark",
+    "markdown_updated_at": "2026-12-28T08:06:39Z"
   },
   {
     "title": "G-Zero: Self-Play for Open-Ended Generation from Zero Data",
@@ -9660,7 +9827,7 @@
       "下一步工作": "1. **给技能更新补上轻量回归验证**：结合仓库已有测试或从历史任务派生的快速探针（类似 practice probes），对高影响更新或通用技能的修改做选择性回归检查，在不回到全量 benchmark 高成本的前提下兜住错误修订。\n2. **细化仓库范围模型**：从 `GENERAL` / 单仓库二值范围扩展为多级范围（语言、框架、组织内共享库、仓库族），并对技能正文中的示例代码做仓库特定符号/API 检测，解决通用技能举例夹带私有契约的问题。\n3. **把仓库代码变更纳入触发信号**：将提交 diff、接口废弃与依赖升级直接作为技能失效/修订的触发器，主动巡检受影响的技能子图，而不是只等智能体在新任务里踩坑后再被动学习。\n4. **验证跨语言与更长周期的可扩展性**：在 JS/TS、Java、Go 等多语言以及上万任务流式设定下评估 EHG 图规模、祖先回溯深度和路由延迟，探索对冷僻历史节点的分层归档。"
     },
     "slug": "history-aware-and-scope-constrained-skill-evolution-for-coding-agents",
-    "markdown_updated_at": "2026-12-28T07:57:17Z"
+    "markdown_updated_at": "2026-12-28T16:57:28+09:00"
   },
   {
     "title": "Huxley-Gödel Machine: Human-Level Coding Agent Development by an Approximation of the Optimal Self-Improving Machine",
@@ -11710,6 +11877,189 @@
     "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
+    "title": "MLAgentBench: Evaluating Language Agents on Machine Learning Experimentation",
+    "authors": [
+      "Qian Huang",
+      "Jian Vora",
+      "Percy Liang",
+      "Jure Leskovec"
+    ],
+    "institutions": [
+      "Stanford University"
+    ],
+    "year": 2023,
+    "published_at": "2023-10-05T04:06:12Z",
+    "updated_at": "2024-04-14T21:02:16Z",
+    "collection_added_at": "2026-12-28",
+    "venue": "ICML 2024",
+    "publication_status": "accepted",
+    "abstract": "A central aspect of machine learning research is experimentation, the process of designing and running experiments, analyzing the results, and iterating towards some positive outcome (e.g., improving accuracy). Could agents driven by powerful language models perform machine learning experimentation effectively? To answer this question, we introduce MLAgentBench, a suite of 13 tasks ranging from improving model performance on CIFAR-10 to recent research problems like BabyLM. For each task, an agent can perform actions like reading/writing files, executing code, and inspecting outputs. We then construct an agent that can perform ML experimentation based on ReAct framework. We benchmark agents based on Claude v1.0, Claude v2.1, Claude v3 Opus, GPT-4, GPT-4-turbo, Gemini-Pro, and Mixtral and find that a Claude v3 Opus agent is the best in terms of success rate. It can build compelling ML models over many tasks in MLAgentBench with 37.5% average success rate. Our agents also display highly interpretable plans and actions. However, the success rates vary considerably; they span from 100% on well-established older datasets to as low as 0% on recent Kaggle challenges created potentially after the underlying LM was trained. Finally, we identify several key challenges for LM-based agents such as long-term planning and reducing hallucination. Our code is released at https://github.com/snap-stanford/MLAgentBench.",
+    "doi": "10.1145/3586183.3606763",
+    "url": "https://arxiv.org/abs/2310.03302v2",
+    "pdf": "https://arxiv.org/pdf/2310.03302v2",
+    "research_directions": [
+      "Machine Learning",
+      "Artificial Intelligence"
+    ],
+    "research_keywords": [
+      "AI Agents",
+      "AI Safety",
+      "Machine Learning",
+      "ICML"
+    ],
+    "arxiv_categories": [
+      "cs.LG",
+      "cs.AI"
+    ],
+    "arxiv_id": "2310.03302",
+    "github": [
+      "https://github.com/google/jax",
+      "https://github.com/fchollet/keras",
+      "https://github.com/snap-stanford/MLAgentBench",
+      "https://github.com/Significant-Gravitas/Auto-GPT"
+    ],
+    "metadata_sources": [
+      "arxiv",
+      "pdf"
+    ],
+    "extracted_at": "2026-12-28T08:08:04Z",
+    "warnings": [
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Anonymous search is temporarily rate-limited while the search cluster is under elevated load. Please retry in 40s, or use a free API key for uninterrupted access: https://openalex.org/rest-api.\",\"retryAfter\":40}",
+      "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
+      "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
+    ],
+    "slug": "mlagentbench-evaluating-language-agents-on-machine-learning-experimentation",
+    "markdown_updated_at": "2026-12-28T08:08:45Z"
+  },
+  {
+    "title": "MLE-bench: Evaluating Machine Learning Agents on Machine Learning Engineering",
+    "authors": [
+      "Jun Shern Chan",
+      "Neil Chowdhury",
+      "Oliver Jaffe",
+      "James Aung",
+      "Dane Sherburn",
+      "Evan Mays",
+      "Giulio Starace",
+      "Kevin Liu",
+      "Leon Maksin",
+      "Tejal Patwardhan",
+      "Lilian Weng",
+      "Aleksander Mądry"
+    ],
+    "year": 2024,
+    "published_at": "2024-10-09T17:34:27Z",
+    "updated_at": "2025-02-26T11:57:30Z",
+    "collection_added_at": "2026-12-28",
+    "venue": "ICLR 2025",
+    "publication_status": "accepted",
+    "abstract": "We introduce MLE-bench, a benchmark for measuring how well AI agents perform at machine learning engineering. To this end, we curate 75 ML engineering-related competitions from Kaggle, creating a diverse set of challenging tasks that test real-world ML engineering skills such as training models, preparing datasets, and running experiments. We establish human baselines for each competition using Kaggle's publicly available leaderboards. We use open-source agent scaffolds to evaluate several frontier language models on our benchmark, finding that the best-performing setup--OpenAI's o1-preview with AIDE scaffolding--achieves at least the level of a Kaggle bronze medal in 16.9% of competitions. In addition to our main results, we investigate various forms of resource scaling for AI agents and the impact of contamination from pre-training. We open-source our benchmark code (github.com/openai/mle-bench/) to facilitate future research in understanding the ML engineering capabilities of AI agents.",
+    "doi": "10.1126/science.abq1158",
+    "url": "https://arxiv.org/abs/2410.07095v6",
+    "pdf": "https://arxiv.org/pdf/2410.07095v6",
+    "research_directions": [
+      "Natural Language Processing"
+    ],
+    "research_keywords": [
+      "AI Agents"
+    ],
+    "arxiv_categories": [
+      "cs.CL"
+    ],
+    "arxiv_id": "2410.07095",
+    "github": [
+      "https://github.com/openai/mle-bench",
+      "https://github.com/dodona-edu/dolos"
+    ],
+    "metadata_sources": [
+      "arxiv",
+      "pdf"
+    ],
+    "extracted_at": "2026-12-28T08:08:09Z",
+    "warnings": [
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Anonymous search is temporarily rate-limited while the search cluster is under elevated load. Please retry in 34s, or use a free API key for uninterrupted access: https://openalex.org/rest-api.\",\"retryAfter\":34}",
+      "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
+      "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
+      "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
+    ],
+    "slug": "mle-bench-evaluating-machine-learning-agents-on-machine-learning-engineering",
+    "markdown_updated_at": "2026-12-28T08:08:45Z"
+  },
+  {
+    "title": "MLGym: A New Framework and Benchmark for Advancing AI Research Agents",
+    "authors": [
+      "Deepak Nathani",
+      "Lovish Madaan",
+      "Nicholas Roberts",
+      "Nikolay Bashlykov",
+      "Ajay Menon",
+      "Vincent Moens",
+      "Amar Budhiraja",
+      "Despoina Magka",
+      "Vladislav Vorotilov",
+      "Gaurav Chaurasia",
+      "Dieuwke Hupkes",
+      "Ricardo Silveira Cabral",
+      "Tatiana Shavrina",
+      "Jakob Foerster",
+      "Yoram Bachrach",
+      "William Yang Wang",
+      "Roberta Raileanu"
+    ],
+    "institutions": [
+      "University of California, Santa Barbara",
+      "University College London",
+      "University of Wisconsin–Madison",
+      "University of Oxford",
+      "PyTorch Core Libraries at Meta",
+      "FAIR at Meta",
+      "GenAI at Meta"
+    ],
+    "year": 2025,
+    "published_at": "2025-02-20T12:28:23Z",
+    "updated_at": "2025-02-20T12:28:23Z",
+    "collection_added_at": "2026-12-28",
+    "venue": "arXiv preprint",
+    "publication_status": "preprint",
+    "abstract": "We introduce Meta MLGym and MLGym-Bench, a new framework and benchmark for evaluating and developing LLM agents on AI research tasks. This is the first Gym environment for machine learning (ML) tasks, enabling research on reinforcement learning (RL) algorithms for training such agents. MLGym-bench consists of 13 diverse and open-ended AI research tasks from diverse domains such as computer vision, natural language processing, reinforcement learning, and game theory. Solving these tasks requires real-world AI research skills such as generating new ideas and hypotheses, creating and processing data, implementing ML methods, training models, running experiments, analyzing the results, and iterating through this process to improve on a given task. We evaluate a number of frontier large language models (LLMs) on our benchmarks such as Claude-3.5-Sonnet, Llama-3.1 405B, GPT-4o, o1-preview, and Gemini-1.5 Pro. Our MLGym framework makes it easy to add new tasks, integrate and evaluate models or agents, generate synthetic data at scale, as well as develop new learning algorithms for training agents on AI research tasks. We find that current frontier models can improve on the given baselines, usually by finding better hyperparameters, but do not generate novel hypotheses, algorithms, architectures, or substantial improvements. We open-source our framework and benchmark to facilitate future research in advancing the AI research capabilities of LLM agents.",
+    "url": "https://arxiv.org/abs/2502.14499v1",
+    "pdf": "https://arxiv.org/pdf/2502.14499v1",
+    "research_directions": [
+      "Natural Language Processing",
+      "Artificial Intelligence",
+      "Machine Learning"
+    ],
+    "research_keywords": [
+      "Large Language Models",
+      "Reinforcement Learning",
+      "AI Agents"
+    ],
+    "arxiv_categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.LG"
+    ],
+    "arxiv_id": "2502.14499",
+    "github": [
+      "https://github.com/facebookresearch/MLGym",
+      "https://github.com/KellerJordan/modded-nanogpt",
+      "https://github.com/RobertTLange/gymnax-blines",
+      "https://github.com/RobertTLange/gymnax"
+    ],
+    "metadata_sources": [
+      "arxiv",
+      "pdf"
+    ],
+    "extracted_at": "2026-12-28T08:07:53Z",
+    "warnings": [
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Anonymous search is temporarily rate-limited while the search cluster is under elevated load. Please retry in 37s, or use a free API key for uninterrupted access: https://openalex.org/rest-api.\",\"retryAfter\":37}",
+      "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
+      "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
+    ],
+    "slug": "mlgym-a-new-framework-and-benchmark-for-advancing-ai-research-agents",
+    "markdown_updated_at": "2026-12-28T08:08:45Z"
+  },
+  {
     "title": "MLS-Bench: A Holistic and Rigorous Assessment of AI Systems on Building Better AI",
     "nickname": "MLS-Bench",
     "authors": [
@@ -12913,6 +13263,57 @@
     "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
+    "title": "OWE-Bench: A long-horizon benchmark for measuring real-world engineering",
+    "authors": [
+      "Jacob Cole",
+      "Martin Dimakis",
+      "Victor Barres",
+      "Cindy Yang",
+      "Aravind Selvan",
+      "Daniel Babalola",
+      "Bertie Vidgen",
+      "Edward J. Hu",
+      "Jason Wei"
+    ],
+    "year": 2026,
+    "published_at": "2026-11-23T04:19:40Z",
+    "updated_at": "2026-12-11T19:25:40Z",
+    "collection_added_at": "2026-12-28",
+    "venue": "arXiv preprint",
+    "publication_status": "preprint",
+    "abstract": "We present OWE-Bench (OpenWorldEngineer-Bench), a benchmark of 26 long-horizon engineering tasks written by domain experts in software engineering, physical engineering, machine learning, and scientific computing. Tasks range from optimizing kernels and designing an aircraft, to identifying the faults responsible for an earthquake. Each task requires significant domain knowledge and engineering work, with models averaging hundreds of millions of tokens per task. Solutions are scored on practical measures such as speed, cost and accuracy, both on provided cases the agent could test against and on hidden cases that an engineer would expect from the task description. The best-performing frontier model so far, Claude Fable 5.2, scores 54.6% and averages 211 million tokens per task. We highlight two findings. First, when models are given more time, they use more test-time compute and achieve higher scores. Models also scale differently with test-time compute: GPT-6 Astra achieves higher scores at shorter time limits and at equal token use, while Claude Fable 5.2 uses more tokens at longer limits to achieve the highest overall score. Second, each model scores lower on hidden cases than on the provided cases, by an average of 18 points, which we call the deployment gap. Models also fail to predict the deployment gap, overestimating their performance on hidden test cases by an average of 21 points. We hope that OWE-Bench grounds progress toward agents whose engineering solutions perform as well in deployment as they do in testing.",
+    "doi": "10.48550/arXiv.2611.30017",
+    "url": "https://arxiv.org/abs/2611.30017v3",
+    "pdf": "https://arxiv.org/pdf/2611.30017v3",
+    "research_directions": [
+      "Artificial Intelligence",
+      "Software Engineering"
+    ],
+    "arxiv_categories": [
+      "cs.AI",
+      "cs.SE"
+    ],
+    "arxiv_id": "2611.30017",
+    "github": [
+      "https://github.com/Mercor-Intelligence/OpenWorldEngineer",
+      "https://github.com/riscv/riscv-isa-manual",
+      "https://github.com/CadQuery/cadquery"
+    ],
+    "metadata_sources": [
+      "arxiv",
+      "pdf"
+    ],
+    "extracted_at": "2026-12-28T08:07:13Z",
+    "warnings": [
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Anonymous search is temporarily rate-limited while the search cluster is under elevated load. Please retry in 30s, or use a free API key for uninterrupted access: https://openalex.org/rest-api.\",\"retryAfter\":30}",
+      "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
+      "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
+      "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
+    ],
+    "slug": "owe-bench-a-long-horizon-benchmark-for-measuring-real-world-engineering",
+    "markdown_updated_at": "2026-12-28T08:08:45Z"
+  },
+  {
     "title": "P^2O: Joint Policy and Prompt Optimization",
     "nickname": "P²O",
     "authors": [
@@ -13119,6 +13520,64 @@
     ],
     "slug": "pando-efficient-multimodal-ai-agents-via-online-skill-distillation",
     "markdown_updated_at": "2026-12-22T19:48:24+09:00"
+  },
+  {
+    "title": "PaperBench: Evaluating AI's Ability to Replicate AI Research",
+    "authors": [
+      "Giulio Starace",
+      "Oliver Jaffe",
+      "Dane Sherburn",
+      "James Aung",
+      "Jun Shern Chan",
+      "Leon Maksin",
+      "Rachel Dias",
+      "Evan Mays",
+      "Benjamin Kinsella",
+      "Wyatt Thompson",
+      "Johannes Heidecke",
+      "Amelia Glaese",
+      "Tejal Patwardhan"
+    ],
+    "year": 2025,
+    "published_at": "2025-04-02T15:55:24Z",
+    "updated_at": "2025-04-07T12:15:49Z",
+    "collection_added_at": "2026-12-28",
+    "venue": "arXiv preprint",
+    "publication_status": "preprint",
+    "abstract": "We introduce PaperBench, a benchmark evaluating the ability of AI agents to replicate state-of-the-art AI research. Agents must replicate 20 ICML 2024 Spotlight and Oral papers from scratch, including understanding paper contributions, developing a codebase, and successfully executing experiments. For objective evaluation, we develop rubrics that hierarchically decompose each replication task into smaller sub-tasks with clear grading criteria. In total, PaperBench contains 8,316 individually gradable tasks. Rubrics are co-developed with the author(s) of each ICML paper for accuracy and realism. To enable scalable evaluation, we also develop an LLM-based judge to automatically grade replication attempts against rubrics, and assess our judge's performance by creating a separate benchmark for judges. We evaluate several frontier models on PaperBench, finding that the best-performing tested agent, Claude 3.5 Sonnet (New) with open-source scaffolding, achieves an average replication score of 21.0%. Finally, we recruit top ML PhDs to attempt a subset of PaperBench, finding that models do not yet outperform the human baseline. We open-source our code (https://github.com/openai/preparedness) to facilitate future research in understanding the AI engineering capabilities of AI agents.",
+    "url": "https://arxiv.org/abs/2504.01848v3",
+    "pdf": "https://arxiv.org/pdf/2504.01848v3",
+    "research_directions": [
+      "Artificial Intelligence",
+      "Natural Language Processing"
+    ],
+    "research_keywords": [
+      "Large Language Models",
+      "AI Agents",
+      "Machine Learning",
+      "ICML"
+    ],
+    "arxiv_categories": [
+      "cs.AI",
+      "cs.CL"
+    ],
+    "arxiv_id": "2504.01848",
+    "github": [
+      "https://github.com/openai/preparedness"
+    ],
+    "metadata_sources": [
+      "arxiv",
+      "pdf"
+    ],
+    "extracted_at": "2026-12-28T08:07:47Z",
+    "warnings": [
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Anonymous search is temporarily rate-limited while the search cluster is under elevated load. Please retry in 34s, or use a free API key for uninterrupted access: https://openalex.org/rest-api.\",\"retryAfter\":34}",
+      "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
+      "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
+      "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
+    ],
+    "slug": "paperbench-evaluating-ai-s-ability-to-replicate-ai-research",
+    "markdown_updated_at": "2026-12-28T08:08:45Z"
   },
   {
     "title": "ParetoSaddler: Pareto-Guided Optimization of Agent Harnesses for Quality and Cost",
@@ -13977,6 +14436,78 @@
     "extracted_at": "2026-12-22T09:40:10Z",
     "slug": "r-zero-self-evolving-reasoning-llm-from-zero-data",
     "markdown_updated_at": "2026-12-22T19:48:24+09:00"
+  },
+  {
+    "title": "RE-Bench: Evaluating frontier AI R&D capabilities of language model agents against human experts",
+    "authors": [
+      "Hjalmar Wijk",
+      "Tao Lin",
+      "Joel Becker",
+      "Sami Jawhar",
+      "Neev Parikh",
+      "Thomas Broadley",
+      "Lawrence Chan",
+      "Michael Chen",
+      "Josh Clymer",
+      "Jai Dhyani",
+      "Elena Ericheva",
+      "Katharyn Garcia",
+      "Brian Goodrich",
+      "Nikola Jurkovic",
+      "Holden Karnofsky",
+      "Megan Kinniment",
+      "Aron Lajko",
+      "Seraphina Nix",
+      "Lucas Sato",
+      "William Saunders",
+      "Maksym Taran",
+      "Ben West",
+      "Elizabeth Barnes"
+    ],
+    "year": 2024,
+    "published_at": "2024-11-22T18:30:46Z",
+    "updated_at": "2025-05-27T03:32:23Z",
+    "collection_added_at": "2026-12-28",
+    "venue": "arXiv preprint",
+    "publication_status": "preprint",
+    "abstract": "Frontier AI safety policies highlight automation of AI research and development (R&D) by AI agents as an important capability to anticipate. However, there exist few evaluations for AI R&D capabilities, and none that are highly realistic and have a direct comparison to human performance. We introduce RE-Bench (Research Engineering Benchmark, v1), which consists of 7 challenging, open-ended ML research engineering environments and data from 71 8-hour attempts by 61 distinct human experts. We confirm that our experts make progress in the environments given 8 hours, with 82% of expert attempts achieving a non-zero score and 24% matching or exceeding our strong reference solutions. We compare humans to several public frontier models through best-of-k with varying time budgets and agent designs, and find that the best AI agents achieve a score 4x higher than human experts when both are given a total time budget of 2 hours per environment. However, humans currently display better returns to increasing time budgets, narrowly exceeding the top AI agent scores given an 8-hour budget, and achieving 2x the score of the top AI agent when both are given 32 total hours (across different attempts). Qualitatively, we find that modern AI agents possess significant expertise in many ML topics -- e.g. an agent wrote a faster custom Triton kernel than any of our human experts' -- and can generate and test solutions over ten times faster than humans, at much lower cost. We open-source the evaluation environments, human expert data, analysis code and agent trajectories to facilitate future research.",
+    "doi": "10.1126/science.abq1158",
+    "url": "https://arxiv.org/abs/2411.15114v2",
+    "pdf": "https://arxiv.org/pdf/2411.15114v2",
+    "research_directions": [
+      "Machine Learning",
+      "Artificial Intelligence"
+    ],
+    "research_keywords": [
+      "AI Agents",
+      "AI Safety"
+    ],
+    "arxiv_categories": [
+      "cs.LG",
+      "cs.AI"
+    ],
+    "arxiv_id": "2411.15114",
+    "github": [
+      "https://github.com/METR/ai-rd-tasks",
+      "https://github.com/princeton-nlp/SWE-bench",
+      "https://github.com/mosaicml/llm-",
+      "https://github.com/poking-agents/modular-public",
+      "https://github.com/mosaicml/llm-foundry",
+      "https://github.com/WecoAI/aideml"
+    ],
+    "metadata_sources": [
+      "arxiv",
+      "pdf"
+    ],
+    "extracted_at": "2026-12-28T08:07:26Z",
+    "warnings": [
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Anonymous search is temporarily rate-limited while the search cluster is under elevated load. Please retry in 40s, or use a free API key for uninterrupted access: https://openalex.org/rest-api.\",\"retryAfter\":40}",
+      "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
+      "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
+      "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
+    ],
+    "slug": "re-bench-evaluating-frontier-ai-r-d-capabilities-of-language-model-agents-against-human-experts",
+    "markdown_updated_at": "2026-12-28T08:08:45Z"
   },
   {
     "title": "ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory",
@@ -15610,6 +16141,31 @@
     "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
+    "title": "RSI Bench: Recursive Self-Improvement Benchmark",
+    "nickname": "RSI Bench",
+    "institutions": [
+      "Scale Labs"
+    ],
+    "year": 2026,
+    "published_at": "2026-12-01",
+    "collection_added_at": "2026-12-28",
+    "venue": "项目网站 / 排行榜",
+    "abstract_zh": "RSI Bench 是由 Scale Labs 发布的递归自我改进在线评测基准与排行榜（无论文预印本）。该基准向 AI 智能体提供研究任务，并衡量其在固定时间与算力预算内相对基线的改进幅度。任务涵盖训练数据选择、模型组件设计与推理时间优化等；每个智能体的最终提交由独立评分器在隐藏测试输入上评估，并采用归一化隐藏测试得分（0 分对应基线水平，100 分对应满分或理论最优水平）。",
+    "summary_zh": "以固定预算下的真实 AI 研发与系统优化任务衡量智能体能否通过实验改进基线方案，并用独立的隐藏测试集评分器防止过拟合与投机取巧。官网公开了长程记忆（固定大小记忆的长程回忆）、流式说话人日志、合成推理数据筛选、SGLang KV-cache 剪枝以及组合式自我改进等任务的得分分布与 CSV 数据。",
+    "url": "https://rsi-benchmark.com",
+    "tags": [
+      "Benchmark"
+    ],
+    "research_keywords": [
+      "recursive self-improvement",
+      "benchmark",
+      "AI agents",
+      "AI R&D"
+    ],
+    "slug": "rsi-bench-recursive-self-improvement-benchmark",
+    "markdown_updated_at": "2026-12-28T08:06:39Z"
+  },
+  {
     "title": "RSI-Compass: An Extensible Framework for Evaluating Autonomous Research, Self-Improvement, and Recursive Self-Improvement",
     "authors": [
       "Lucian Gu",
@@ -15674,6 +16230,300 @@
     "cover_image": "papers-markdown/static/Pasted%20image%2020261228164631.png",
     "slug": "rsi-compass-an-extensible-framework-for-evaluating-autonomous-research-self-improvement-and-recursive-self-improvement",
     "markdown_updated_at": "2026-12-28T16:52:17+09:00"
+  },
+  {
+    "title": "RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research",
+    "authors": [
+      "Xinyu Ye",
+      "Kaiwen Xiong",
+      "Haoqin Tu",
+      "Siwei Han",
+      "Haonian Ji",
+      "Junlin Chen",
+      "Meng Chen",
+      "Jianwen Chen",
+      "Shi Qiu",
+      "Wenhao Zheng",
+      "Zhaoyang Wang",
+      "Huichi Zhou",
+      "Sicong Jiang",
+      "Haoting Zhang",
+      "Jiaqi Liu",
+      "Xingbo Du",
+      "Yanqing Liu",
+      "Nuo Yi",
+      "Peng Xia",
+      "Xiaoke Huang",
+      "Lei Cai",
+      "Fang Wu",
+      "Zijun Wang",
+      "Juncheng Wu",
+      "Siyu Lin",
+      "Yixuan Wang",
+      "Yiyang Zhou",
+      "Brian R. Bartoldson",
+      "Mingyu Chen",
+      "Sasha Cui",
+      "Haoyue Dai",
+      "Daize Dong",
+      "Jiawen Du",
+      "Zhenbang Du",
+      "Ansel Kaplan Erol",
+      "Shicheng Fan",
+      "Yangzhenyu Gao",
+      "Yifeng Guan",
+      "Qijun Han",
+      "Yuwei Han",
+      "Jinghai He",
+      "Thorben Jansen",
+      "Nanshan Jia",
+      "Yingxin Jia",
+      "Yanqiong Jiang",
+      "Bhavya Kailkhura",
+      "Chenxin Li",
+      "Hangqi Li",
+      "Jiahan Li",
+      "Kaican Li",
+      "Shangzhe Li",
+      "Yiyao Li",
+      "Yuchen Li",
+      "Zhi Li",
+      "Zhixu Li",
+      "Zhongzhi Li",
+      "Zongxia Li",
+      "Yuanze Lin",
+      "Yue Liu",
+      "Zhiwei Liu",
+      "Mengyao Lu",
+      "Yifan Lu",
+      "Nanqing Luo",
+      "Satya Sai Srinath Namburi GNVV",
+      "Junzhi Ning",
+      "Peizhi Niu",
+      "Mika Okamoto",
+      "Shu Pu",
+      "Tianhao Qi",
+      "Sucheng Ren",
+      "Chandan Singh",
+      "Haoran Sun",
+      "Jiankai Sun",
+      "Yehui Tang",
+      "Bo Wang",
+      "Chao Wang",
+      "Feng Wang",
+      "Jiayu Wang",
+      "Kangrui Wang",
+      "Tianfu Wang",
+      "Yuhan Wang",
+      "Dongxia Wu",
+      "Huaijin Wu",
+      "Xiyang Wu",
+      "Renqiu Xia",
+      "Zhiqiu Xia",
+      "Weihang Xiao",
+      "Hao Xiong",
+      "Xinyu Yang",
+      "Yaolong Yu",
+      "Long Yuan",
+      "Kaide Zeng",
+      "Congyu Zhang",
+      "Rongzhi Zhang",
+      "Tiezheng Zhang",
+      "Yuhui Zhang",
+      "Zhixian Zhang",
+      "Zongzheng Zhang",
+      "Bingchen Zhao",
+      "Haoyu Zhao",
+      "Yusheng Zhao",
+      "Jie Zhu",
+      "Rojin Ziaei",
+      "Meng Fang",
+      "Jingshen Wang",
+      "Zilong Zheng",
+      "Yu An",
+      "Hector Liu",
+      "Jiawei Zhou",
+      "Yuejiang Liu",
+      "Weitong Zhang",
+      "Xiao Wang",
+      "Ying Wei",
+      "Yao Lu",
+      "Tong Xie",
+      "Sheng Wang",
+      "Dongruo Zhou",
+      "Ningyu Zhang",
+      "Jiaheng Zhang",
+      "Manling Li",
+      "Linjie Li",
+      "Zhen-Yu Zhang",
+      "Calvin Xiao",
+      "Huan-ang Gao",
+      "Patrick Diamond",
+      "Jianqing Fan",
+      "Peter Glynn",
+      "Yun Li",
+      "Tengyu Ma",
+      "Yejin Choi",
+      "David Pennock",
+      "Jun Wang",
+      "Lei Xing",
+      "Alan Yuille",
+      "James Zou",
+      "Chaithanya Bandi",
+      "Vincent Sunn Chen",
+      "Steven Dillmann",
+      "Zhen Dong",
+      "Yuyin Zhou",
+      "Junchi Yan",
+      "Hongyi Wang",
+      "Linjun Zhang",
+      "Zeyu Zheng",
+      "Cihang Xie",
+      "Huaxiu Yao"
+    ],
+    "institutions": [
+      "University of North Carolina at Chapel Hill",
+      "University of California, Berkeley",
+      "Stanford University",
+      "University of California, Santa Cruz",
+      "Rutgers University",
+      "McGill University",
+      "Independent Researcher",
+      "Dec 2026",
+      "Boston University",
+      "Yale University",
+      "Carnegie Mellon University",
+      "Mohamed bin Zayed University of Artificial Intelligence",
+      "Georgia Institute of Technology",
+      "University of Wisconsin-Madison",
+      "Leibniz Institute for Science and Mathematics Education",
+      "University of Southern California",
+      "New York University",
+      "University of California, Riverside",
+      "University of Georgia",
+      "University of Maryland",
+      "University of Oxford",
+      "National University of Singapore",
+      "University of Pittsburgh",
+      "Palo Alto Networks",
+      "Peking University",
+      "Johns Hopkins University",
+      "Shanghai Jiao Tong University",
+      "Amazon",
+      "Recursive Superintelligence",
+      "Johns Hopkins University School of Medicine",
+      "Tsinghua University",
+      "University of Edinburgh",
+      "Indiana University Bloomington",
+      "University of Washington",
+      "Zhejiang University",
+      "Snorkel AI",
+      "University of California, Santa Barbara",
+      "RIKEN AIP",
+      "University of California, San Diego",
+      "Princeton University",
+      "Baseten Labs",
+      "Microsoft Research",
+      "Northwestern University",
+      "The Hong Kong University of Science and Technology",
+      "University of Colorado Boulder",
+      "GE HealthCare",
+      "University of Liverpool",
+      "University of New South Wales",
+      "University of Illinois Urbana-Champaign"
+    ],
+    "year": 2026,
+    "published_at": "2026-12-08T09:56:35Z",
+    "updated_at": "2026-12-08T09:56:35Z",
+    "collection_added_at": "2026-12-28",
+    "venue": "arXiv preprint",
+    "publication_status": "preprint",
+    "abstract": "Large language model (LLM) agents can autonomously perform the research loop for hours, revising code, running experiments, and incorporating the results into the next revision. However, a loop that runs is not a loop that improves: an agent can increase the metric that it observes while producing a method that fails on unseen inputs. Existing evaluations largely assess whether an agent can complete a task from a specification, leaving open whether it can improve a method that already works such that the gain holds on unseen inputs. We introduce RSI-Exam 1.0, a benchmark of 80 research tasks in six domains, with 35 public and 45 private tasks. In each task, an agent has up to 12 hours to improve a working method with a self-check on visible inputs, and a separate verifier then executes the submitted method once on hidden inputs, so that the score measures whether the improvement generalizes. The tasks are contributed by more than 130 domain experts from 50 institutions, and each task passes four stages of review before it is admitted. Scores are reported on a common scale on which the starter scores 0, a measured reference solution scores 60, and a justified ceiling scores 100. Among the 19 model-harness systems that we evaluate, the strongest system, GPT-6.2 Astra with Codex, obtains a mean score of 48.7 out of 100, which leaves substantial room for improvement. Every system scores lower on the hidden inputs than on the visible ones, and the decrease is smallest for the Claude models. Stronger systems still improve many tasks even when starting from the strongest available submission, whereas a weaker system rarely does. Code, public tasks, and the leaderboard are available at https://rsi-exam.ai.",
+    "doi": "10.48550/arXiv.2612.12838",
+    "url": "https://arxiv.org/abs/2612.12838v1",
+    "pdf": "https://arxiv.org/pdf/2612.12838v1",
+    "research_directions": [
+      "Artificial Intelligence",
+      "Machine Learning"
+    ],
+    "research_keywords": [
+      "Large Language Models",
+      "Self-Evolving Models"
+    ],
+    "arxiv_categories": [
+      "cs.AI",
+      "cs.LG"
+    ],
+    "arxiv_id": "2612.12838",
+    "github": [
+      "https://github.com/harbor-framework/harbor",
+      "https://github.com/harbor-framework/terminal-bench-science",
+      "https://github.com/aiming-lab/RSI-Exam"
+    ],
+    "metadata_sources": [
+      "arxiv",
+      "pdf"
+    ],
+    "extracted_at": "2026-12-28T08:07:06Z",
+    "warnings": [
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Anonymous search is temporarily rate-limited while the search cluster is under elevated load. Please retry in 31s, or use a free API key for uninterrupted access: https://openalex.org/rest-api.\",\"retryAfter\":31}",
+      "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
+      "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
+    ],
+    "slug": "rsi-exam-1-0-benchmarking-recursive-self-improvement-through-executable-research",
+    "markdown_updated_at": "2026-12-28T08:08:45Z"
+  },
+  {
+    "title": "RSI4S-Bench: Benchmarking Recursive Self-Improvement for Science",
+    "authors": [
+      "Munan Ning",
+      "Yuwei Niu",
+      "Hao Li",
+      "Jiayu Yao",
+      "Kunpeng Ning",
+      "Meng Cao",
+      "Yuyang Liu",
+      "Pan Zhou",
+      "Yonghong Tian",
+      "Li Yuan"
+    ],
+    "institutions": [
+      "Y uankong Intelligent T echnology Co., Ltd.",
+      "Peking University Shenzhen Graduate School",
+      "Peng Cheng Laboratory",
+      "Singapore Management University"
+    ],
+    "collection_added_at": "2026-12-28",
+    "venue": "arXiv preprint",
+    "publication_status": "preprint",
+    "abstract": "Large language model agents can now complete many scientific tasks independently. Whether they can also improve their research methods through practice, as human scientists do, remains an open question. Existing benchmarks rarely separate optimizing a scientific solution from improving the research process. We introduce RSI4S-Bench, which turns 48 published studies across five scientific domains into multi-round research environments. Under a limited budget, agents decide what data to acquire and how to choose or revise methods from experimental results. They can also modify the programs that run research tasks and even the supervisory programs responsible for improving them. Across eight language models, agents already adjust data acquisition and modeling based on experimental feedback, but the models differ sharply in their tendency to self-modify. On the same 48 projects, one model modifies its supervisory program in only 1 project, whereas another does so in 40. Allowing supervisory self-modification does not consistently outperform a fixed supervisory program, but some programs and experience accumulated during research help solve new problems. Evaluating such improvement is itself a challenge. On 3D molecular linker design, supervisory self-modification moves 2D chemical validity and 3D geometric pass rate in opposite directions for 5 of the 8 models. Current agents already accumulate useful research experience, yet they still fall short of reliably using it to improve their scientific performance. Code:https://github.com/PKU-YuanGroup/RSI4S.",
+    "doi": "10.48550/arXiv.2612.10785",
+    "url": "https://arxiv.org/abs/2612.10785v3",
+    "pdf": "https://arxiv.org/pdf/2612.10785",
+    "research_directions": [
+      "Large Language Models",
+      "Self-Evolving Models"
+    ],
+    "research_keywords": [
+      "Large Language Models",
+      "Self-Evolving Models"
+    ],
+    "arxiv_id": "2612.10785",
+    "github": [
+      "https://github.com/PKU-YuanGroup/RSI4S"
+    ],
+    "metadata_sources": [
+      "pdf"
+    ],
+    "extracted_at": "2026-12-28T08:06:30Z",
+    "warnings": [
+      "arXiv 元数据获取失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: Rate exceeded.",
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Anonymous search is temporarily rate-limited while the search cluster is under elevated load. Please retry in 39s, or use a free API key for uninterrupted access: https://openalex.org/rest-api.\",\"retryAfter\":39}",
+      "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
+      "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
+    ],
+    "slug": "rsi4s-bench-benchmarking-recursive-self-improvement-for-science",
+    "markdown_updated_at": "2026-12-28T08:08:45Z"
   },
   {
     "title": "RSIAgent: Autonomous Exploration for Recursive Self-improvement in New Environments",
@@ -16789,6 +17639,118 @@
     ],
     "slug": "self-improvement-memory-enables-continual-recursive-self-improvement",
     "markdown_updated_at": "2026-12-22T19:48:24+09:00"
+  },
+  {
+    "title": "Self-Taught Optimizer (STOP): Recursively Self-Improving Code Generation",
+    "authors": [
+      "Eric Zelikman",
+      "Eliana Lorch",
+      "Lester Mackey",
+      "Adam Tauman Kalai"
+    ],
+    "year": 2023,
+    "published_at": "2023-10-03T17:59:32Z",
+    "updated_at": "2024-08-16T17:28:08Z",
+    "collection_added_at": "2026-12-28",
+    "venue": "COLM 2024",
+    "publication_status": "accepted",
+    "abstract": "Several recent advances in AI systems solve problems by providing a \"scaffolding\" program that structures multiple calls to language models (LMs) to generate better outputs. A scaffolding program is written in a programming language such as Python. In this work, we use a language-model-infused scaffolding program to improve itself. We start with a seed \"improver\" that improves an input program according to a given utility function by querying an LM several times and returning the best solution. We then run this seed improver to improve itself. Across a small set of downstream tasks, the resulting improved improver generates programs with significantly better performance than its seed improver. A variety of self-improvement strategies are proposed by the language model, including beam search, genetic algorithms, and simulated annealing. Since the language models themselves are not altered, this is not full recursive self-improvement. Nonetheless, it demonstrates that a modern language model, GPT-4 in our experiments, is capable of writing code that can call itself to improve itself. We consider concerns around the development of self-improving technologies and evaluate the frequency with which the generated code bypasses a sandbox.",
+    "doi": "10.1093/oxfordhb/9780198857815.013.18",
+    "url": "https://arxiv.org/abs/2310.02304v3",
+    "pdf": "https://arxiv.org/pdf/2310.02304v3",
+    "research_directions": [
+      "Natural Language Processing",
+      "Artificial Intelligence",
+      "Machine Learning"
+    ],
+    "research_keywords": [
+      "Self-Evolving Models"
+    ],
+    "arxiv_categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.LG",
+      "stat.ML"
+    ],
+    "arxiv_id": "2310.02304",
+    "github": [
+      "https://github.com/microsoft/stop"
+    ],
+    "metadata_sources": [
+      "arxiv",
+      "pdf"
+    ],
+    "extracted_at": "2026-12-28T08:08:14Z",
+    "warnings": [
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Anonymous search is temporarily rate-limited while the search cluster is under elevated load. Please retry in 38s, or use a free API key for uninterrupted access: https://openalex.org/rest-api.\",\"retryAfter\":38}",
+      "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
+      "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
+      "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
+    ],
+    "slug": "self-taught-optimizer-stop-recursively-self-improving-code-generation",
+    "markdown_updated_at": "2026-12-28T08:08:45Z"
+  },
+  {
+    "title": "SelfImprove-Bench: Evaluating Generalization in Self-Improving Agents",
+    "authors": [
+      "Bangrui Xu",
+      "Jie Yang",
+      "Sidi Chen",
+      "Xuanhe Zhou",
+      "Jiantao Qiu",
+      "Qianyu Yang",
+      "Zijie Wang",
+      "Fan Wu",
+      "Zhoufutu Wen"
+    ],
+    "institutions": [
+      "Shanghai AI Lab /githubgithub.com/theseus-labs-rsi/SelfImprove-Bench /gl⌢betheseus-labs-rsi.github.io/SelfImprove-Bench",
+      "Humanlaya",
+      "Theseus Labs",
+      "Shanghai Jiao Tong University"
+    ],
+    "year": 2026,
+    "published_at": "2026-11-02T09:08:12Z",
+    "updated_at": "2026-11-02T09:08:12Z",
+    "collection_added_at": "2026-12-28",
+    "venue": "arXiv preprint",
+    "publication_status": "preprint",
+    "abstract": "Recursively self-improving (RSI) systems are increasingly viewed as a promising means of accelerating progress toward artificial general intelligence. They aim to autonomously improve their capabilities by refining their working pipelines and recursively improving the strategies that guide subsequent refinements, with gains generalizing to unseen scenarios.However, existing evaluations lack reliable metrics to distinguish capability gains from scenario fitting, sustainable and extensible protocols for unseen tasks and difficulties, and fine-grained attribution of improvement to evolution traces. To this end, we propose SelfImprove-Bench,an RSI evaluation framework that organizes tasks into three primary capabilities (i.e., Exploring, Planning, Reasoning) as scenarios for guiding model evolution. We instantiated the tasks on games for controllability and reproducibility, and pairs them with scalable generation and orchestration driven by task templates and difficulty coefficients. Beyond task-level scores, SelfImprove-Bench organizes evaluation into generalization ladder levels G0 to G4 that measure how far gains transfer from training conditions. Experiments reveal that the evolutionary gains of existing RSI methods are inconsistent across generalization levels.",
+    "doi": "10.48550/arXiv.2611.02797",
+    "url": "https://arxiv.org/abs/2611.02797v1",
+    "pdf": "https://arxiv.org/pdf/2611.02797v1",
+    "research_directions": [
+      "Artificial Intelligence",
+      "Natural Language Processing",
+      "Machine Learning",
+      "Multiagent Systems"
+    ],
+    "research_keywords": [
+      "Reasoning",
+      "Self-Evolving Models"
+    ],
+    "arxiv_categories": [
+      "cs.AI",
+      "cs.CL",
+      "cs.LG",
+      "cs.MA"
+    ],
+    "arxiv_id": "2611.02797",
+    "github": [
+      "https://github.com/theseus-labs-rsi/SelfImprove-Bench"
+    ],
+    "metadata_sources": [
+      "arxiv",
+      "pdf"
+    ],
+    "extracted_at": "2026-12-28T08:06:51Z",
+    "warnings": [
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Anonymous search is temporarily rate-limited while the search cluster is under elevated load. Please retry in 30s, or use a free API key for uninterrupted access: https://openalex.org/rest-api.\",\"retryAfter\":30}",
+      "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
+      "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
+    ],
+    "slug": "selfimprove-bench-evaluating-generalization-in-self-improving-agents",
+    "markdown_updated_at": "2026-12-28T08:08:45Z"
   },
   {
     "title": "Selm: Self-Evolving Library Management for Multi-Skill Agent Optimization",
@@ -20661,6 +21623,52 @@
     "extracted_at": "2026-12-22T09:41:00Z",
     "slug": "visplay-self-evolving-vision-language-models-from-images",
     "markdown_updated_at": "2026-12-22T19:48:24+09:00"
+  },
+  {
+    "title": "Waiting for Gödel: Do Self-Improving Agents Improve at Improving?",
+    "authors": [
+      "Anja Surina",
+      "Thomas Foster",
+      "Louis Kirsch",
+      "Edward Hughes"
+    ],
+    "institutions": [
+      "Thomas Foster",
+      "Edward Hughes 1"
+    ],
+    "collection_added_at": "2026-12-28",
+    "venue": "arXiv preprint",
+    "publication_status": "preprint",
+    "abstract": "Recursive self-improvement (RSI) is a feedback loop in which improvements to a system also make it better at producing further improvements. As AI models contribute to the research and engineering behind their successors, measuring the strength of this feedback becomes increasingly important. Attempting to detect RSI by looking for accelerating benchmark performance can be misleading – benchmark improvements do not necessarily isolate changes in a system’s ability to produce further improvements. We distinguish two roles of a self-improving agent: the editor making a modification and the target being modified. By comparing initial and self-modified agents as editors of the same targets, we can quantify a model’s capability to recursively selfimprove. We apply our evaluation method to the self-modification of agent harnesses across five models and three benchmarks. Our results show that self-modification improves validation task performance across all models, but evolved editors do not consistently produce better edits than their initial counterparts, even with explicit selection for editor advantage. They do, however, generate fewer tokens per edit. We revisit apparently conflicting evidence from prior work and find that a simple prompt change substantially narrows the reported advantage of evolved editors. By isolating changes in improving ability, our methodology can inform efforts to understand and steer recursive self-improvement.",
+    "doi": "10.48550/arXiv.2612.06167",
+    "url": "https://arxiv.org/abs/2612.06167v1",
+    "pdf": "https://arxiv.org/pdf/2612.06167",
+    "research_directions": [
+      "Self-Evolving Models"
+    ],
+    "research_keywords": [
+      "Self-Evolving Models"
+    ],
+    "arxiv_id": "2612.06167",
+    "github": [
+      "https://github.com/aiming-lab/RSI-Exam",
+      "https://github.com/SWE-agent/mini-swe-agent",
+      "https://github.com/facebookresearch/HyperAgents",
+      "https://github.com/Aider-AI/polyglot-benchmark",
+      "https://github.com/theredbluepill/arc-interactive"
+    ],
+    "metadata_sources": [
+      "pdf"
+    ],
+    "extracted_at": "2026-12-28T08:06:23Z",
+    "warnings": [
+      "arXiv 元数据获取失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: Rate exceeded.",
+      "OpenAlex 查询失败：HTTP 503: {\"error\":\"Search temporarily unavailable\",\"message\":\"Anonymous search is paused while the search cluster recovers from heavy load. Please retry shortly, or use a free API key for uninterrupted access: https://openalex.org/rest-api.\"}",
+      "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
+      "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
+    ],
+    "slug": "waiting-for-g-del-do-self-improving-agents-improve-at-improving",
+    "markdown_updated_at": "2026-12-28T08:08:45Z"
   },
   {
     "title": "When Rules Learn: A Self-Evolving Agent for Legal Case Retrieval",

@@ -19,7 +19,7 @@
   <script src="venue.js" defer></script>
   <script src="markdown.js?v=20261228-math" defer></script>
   <script src="faq-utils.js?v=20261226-mobile" defer></script>
-  <script src="app.js?v=20261228-covers" defer></script>
+  <script src="app.js?v=20261228-eval-filter" defer></script>
   <script src="track.js" defer></script>
 </head>
 <body>
@@ -77,6 +77,10 @@
           <label class="filter-option"><input id="top-venue-only" type="checkbox"><span data-i18n="topOnly">顶会主会</span></label>
         </section>
         <section class="filter-section">
+          <h2 data-i18n="researchType">研究类型</h2>
+          <label class="filter-option"><input id="eval-only" type="checkbox"><span data-i18n="evalOnly">评测相关（Benchmark / Eval）</span></label>
+        </section>
+        <section class="filter-section">
           <h2 data-i18n="resources">资源</h2>
           <label class="filter-option"><input id="github-only" type="checkbox"><span data-i18n="githubOnly">有 GitHub</span></label>
         </section>
@@ -118,6 +122,7 @@
       <li><a href="papers/agentic-harness-engineering-observability-driven-automatic-evolution-of-coding-agent-harnesses.html">Agentic Harness Engineering: Observability-Driven Automatic Evolution of Coding-Agent Harnesses</a></li>
       <li><a href="papers/agentstream-how-well-do-self-evolving-llm-agents-perform-under-streaming-tasks.html">AgentStream: How Well Do Self-Evolving LLM Agents Perform Under Streaming Tasks?</a></li>
       <li><a href="papers/agonalpha-autonomous-alpha-discovery-via-prompt-economy-and-scalable-agentic-search.html">AgonAlpha: Autonomous Alpha Discovery via Prompt Economy and Scalable Agentic Search</a></li>
+      <li><a href="papers/ai-agents-that-matter.html">AI Agents That Matter</a></li>
       <li><a href="papers/algoevo-self-evolving-agentic-search-for-automated-algorithm-discovery.html">AlgoEvo: Self-Evolving Agentic Search for Automated Algorithm Discovery</a></li>
       <li><a href="papers/anchorgui-asymmetric-memory-for-dual-scale-learning-in-gui-navigation.html">AnchorGUI: Asymmetric Memory for Dual-Scale Learning in GUI Navigation</a></li>
       <li><a href="papers/aspire-can-models-self-evolve-from-vague-goals.html">Aspire: Can Models Self-Evolve from Vague Goals?</a></li>
@@ -150,6 +155,7 @@
       <li><a href="papers/envharness-awakening-static-worlds-for-agent-learning.html">EnvHarness: Awakening Static Worlds for Agent Learning</a></li>
       <li><a href="papers/envopt-automated-optimization-for-agent-environments.html">EnvOpt: Automated Optimization for Agent Environments</a></li>
       <li><a href="papers/escher-loop-mutual-evolution-by-closed-loop-self-referential-optimization.html">Escher-Loop: Mutual Evolution by Closed-Loop Self-Referential Optimization</a></li>
+      <li><a href="papers/establishing-best-practices-for-building-rigorous-agentic-benchmarks.html">Establishing Best Practices for Building Rigorous Agentic Benchmarks</a></li>
       <li><a href="papers/evaluating-memory-in-llm-agents-via-incremental-multi-turn-interactions.html">Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions</a></li>
       <li><a href="papers/evaluation-free-recursive-self-improvement-for-coding-agents.html">Evaluation-Free Recursive Self-Improvement for Coding Agents</a></li>
       <li><a href="papers/eviskill-grounding-skill-evolution-in-replayable-evidence.html">EVISKILL: Grounding Skill Evolution in Replayable Evidence</a></li>
@@ -178,6 +184,7 @@
       <li><a href="papers/foredreamer-a-self-evolving-dual-agent-memory-architecture-for-future-event-prediction.html">ForeDreamer: A Self-Evolving Dual-Agent Memory Architecture for Future Event Prediction</a></li>
       <li><a href="papers/from-failed-trajectories-to-reliable-llm-agents-diagnosing-and-repairing-harness-flaws.html">From Failed Trajectories to Reliable LLM Agents: Diagnosing and Repairing Harness Flaws</a></li>
       <li><a href="papers/from-vlm-planners-to-robotic-agents-self-evolving-harnesses-for-history-dependent-manipulation.html">From VLM Planners to Robotic Agents: Self-Evolving Harnesses for History-Dependent Manipulation</a></li>
+      <li><a href="papers/frontierrsi-a-recursive-self-improvement-benchmark.html">FrontierRSI: A Recursive Self-Improvement Benchmark</a></li>
       <li><a href="papers/g-zero-self-play-for-open-ended-generation-from-zero-data.html">G-Zero: Self-Play for Open-Ended Generation from Zero Data</a></li>
       <li><a href="papers/gated-recursive-self-improvement-for-robot-policies-from-self-practice-to-program-adaptation.html">Gated Recursive Self-Improvement for Robot Policies: From Self-Practice to Program Adaptation</a></li>
       <li><a href="papers/gdpevo-evaluating-agent-self-evolution-on-real-business-tasks.html">GDPevo: Evaluating Agent Self-Evolution on Real Business Tasks</a></li>
@@ -225,6 +232,9 @@
       <li><a href="papers/meta-2-precomputing-reusable-knowledge-for-online-harness-evolution-in-long-horizon-agents.html">Meta²: Precomputing Reusable Knowledge for Online Harness Evolution in Long-Horizon Agents</a></li>
       <li><a href="papers/meta-harness-end-to-end-optimization-of-model-harnesses.html">Meta-Harness: End-to-End Optimization of Model Harnesses</a></li>
       <li><a href="papers/metaact-self-evolving-executable-action-constraints-for-embodied-language-agents.html">MetaAct: Self-Evolving Executable Action Constraints for Embodied Language Agents</a></li>
+      <li><a href="papers/mlagentbench-evaluating-language-agents-on-machine-learning-experimentation.html">MLAgentBench: Evaluating Language Agents on Machine Learning Experimentation</a></li>
+      <li><a href="papers/mle-bench-evaluating-machine-learning-agents-on-machine-learning-engineering.html">MLE-bench: Evaluating Machine Learning Agents on Machine Learning Engineering</a></li>
+      <li><a href="papers/mlgym-a-new-framework-and-benchmark-for-advancing-ai-research-agents.html">MLGym: A New Framework and Benchmark for Advancing AI Research Agents</a></li>
       <li><a href="papers/mls-bench-a-holistic-and-rigorous-assessment-of-ai-systems-on-building-better-ai.html">MLS-Bench: A Holistic and Rigorous Assessment of AI Systems on Building Better AI</a></li>
       <li><a href="papers/mm-zero-self-evolving-multi-model-vision-language-models-from-zero-data.html">MM-Zero: Self-Evolving Multi-Model Vision Language Models From Zero Data</a></li>
       <li><a href="papers/modularrsi-modular-and-generalizable-recursive-harness-self-improvement.html">ModularRSI: Modular and Generalizable Recursive Harness Self-Improvement</a></li>
@@ -236,8 +246,10 @@
       <li><a href="papers/neohorse-1-towards-recursive-self-improvement-via-agentic-post-training-with-routing-harness.html">NeoHorse-1: Towards Recursive Self-Improvement via Agentic Post-Training with Routing Harness</a></li>
       <li><a href="papers/novaharness-recursive-self-improvement-of-financial-agent-harnesses.html">NovaHarness: Recursive Self-Improvement of Financial Agent Harnesses</a></li>
       <li><a href="papers/openskill-open-world-self-evolution-for-llm-agents.html">OpenSkill: Open-World Self-Evolution for LLM Agents</a></li>
+      <li><a href="papers/owe-bench-a-long-horizon-benchmark-for-measuring-real-world-engineering.html">OWE-Bench: A long-horizon benchmark for measuring real-world engineering</a></li>
       <li><a href="papers/p-2o-joint-policy-and-prompt-optimization.html">P^2O: Joint Policy and Prompt Optimization</a></li>
       <li><a href="papers/pando-efficient-multimodal-ai-agents-via-online-skill-distillation.html">PANDO: Efficient Multimodal AI Agents via Online Skill Distillation</a></li>
+      <li><a href="papers/paperbench-evaluating-ai-s-ability-to-replicate-ai-research.html">PaperBench: Evaluating AI's Ability to Replicate AI Research</a></li>
       <li><a href="papers/paretosaddler-pareto-guided-optimization-of-agent-harnesses-for-quality-and-cost.html">ParetoSaddler: Pareto-Guided Optimization of Agent Harnesses for Quality and Cost</a></li>
       <li><a href="papers/past-bench-benchmarking-the-foundations-of-recursive-self-improvement-in-personal-agents.html">PAST-Bench: Benchmarking the Foundations of Recursive Self-Improvement in Personal Agents</a></li>
       <li><a href="papers/path-bench-path-dependent-evaluation-of-lifelong-agents.html">PATH-Bench: Path-Dependent Evaluation of Lifelong Agents</a></li>
@@ -247,6 +259,7 @@
       <li><a href="papers/procedural-graphs-self-evolving-execution-structures-for-llm-agents.html">Procedural Graphs: Self-Evolving Execution Structures for LLM Agents</a></li>
       <li><a href="papers/program-aided-patchable-skill-evolution.html">Program-Aided Patchable Skill Evolution</a></li>
       <li><a href="papers/r-zero-self-evolving-reasoning-llm-from-zero-data.html">R-Zero: Self-Evolving Reasoning LLM from Zero Data</a></li>
+      <li><a href="papers/re-bench-evaluating-frontier-ai-r-d-capabilities-of-language-model-agents-against-human-experts.html">RE-Bench: Evaluating frontier AI R&amp;D capabilities of language model agents against human experts</a></li>
       <li><a href="papers/reasoningbank-scaling-agent-self-evolving-with-reasoning-memory.html">ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory</a></li>
       <li><a href="papers/recurnav-a-vision-language-navigation-harness-with-recursively-evolving-spatio-temporal-memory.html">RecurNav: A Vision-Language Navigation Harness with Recursively Evolving Spatio-temporal Memory</a></li>
       <li><a href="papers/recursive-experiential-working-memory-evolution-for-long-horizon-agent-harnesses.html">Recursive Experiential-Working Memory Evolution for Long-Horizon Agent Harnesses</a></li>
@@ -263,7 +276,10 @@
       <li><a href="papers/roboevo-2-recursive-robot-self-improvement-via-harness-policy-co-evolution.html">RoboEvo²: Recursive Robot Self-Improvement via Harness-Policy Co-Evolution</a></li>
       <li><a href="papers/roborsi-stable-efficient-and-reusable-robot-self-evolution-in-complex-real-world-environments.html">RoboRSI: Stable, efficient, and reusable robot self-evolution in complex real-world environments</a></li>
       <li><a href="papers/rrsi-regularized-recursive-self-improvement-of-agent-harnesses.html">RRSI: Regularized Recursive Self-Improvement of Agent Harnesses</a></li>
+      <li><a href="papers/rsi-bench-recursive-self-improvement-benchmark.html">RSI Bench: Recursive Self-Improvement Benchmark</a></li>
       <li><a href="papers/rsi-compass-an-extensible-framework-for-evaluating-autonomous-research-self-improvement-and-recursive-self-improvement.html">RSI-Compass: An Extensible Framework for Evaluating Autonomous Research, Self-Improvement, and Recursive Self-Improvement</a></li>
+      <li><a href="papers/rsi-exam-1-0-benchmarking-recursive-self-improvement-through-executable-research.html">RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research</a></li>
+      <li><a href="papers/rsi4s-bench-benchmarking-recursive-self-improvement-for-science.html">RSI4S-Bench: Benchmarking Recursive Self-Improvement for Science</a></li>
       <li><a href="papers/rsiagent-autonomous-exploration-for-recursive-self-improvement-in-new-environments.html">RSIAgent: Autonomous Exploration for Recursive Self-improvement in New Environments</a></li>
       <li><a href="papers/rsibench-data-benchmarking-data-centric-research-for-recursive-self-improvement.html">RSIBench-Data: Benchmarking Data-Centric Research for Recursive Self-Improvement</a></li>
       <li><a href="papers/rsibench-infra-can-agents-optimize-training-and-inference-infrastructure-at-production-scale.html">RSIBench-Infra: Can Agents Optimize Training and Inference Infrastructure at Production Scale?</a></li>
@@ -276,6 +292,8 @@
       <li><a href="papers/self-adapting-language-models.html">Self-Adapting Language Models</a></li>
       <li><a href="papers/self-harness-harnesses-that-improve-themselves.html">Self-Harness: Harnesses That Improve Themselves</a></li>
       <li><a href="papers/self-improvement-memory-enables-continual-recursive-self-improvement.html">Self-Improvement Memory Enables Continual Recursive Self-Improvement</a></li>
+      <li><a href="papers/self-taught-optimizer-stop-recursively-self-improving-code-generation.html">Self-Taught Optimizer (STOP): Recursively Self-Improving Code Generation</a></li>
+      <li><a href="papers/selfimprove-bench-evaluating-generalization-in-self-improving-agents.html">SelfImprove-Bench: Evaluating Generalization in Self-Improving Agents</a></li>
       <li><a href="papers/selm-self-evolving-library-management-for-multi-skill-agent-optimization.html">Selm: Self-Evolving Library Management for Multi-Skill Agent Optimization</a></li>
       <li><a href="papers/sepo-self-evolving-prompt-agent-for-system-prompt-optimization.html">SePO: Self-Evolving Prompt Agent for System Prompt Optimization</a></li>
       <li><a href="papers/simskill-a-self-evolving-llm-agent-for-skill-and-knowledge-accumulation-in-traffic-simulation.html">SimSkill: A Self-Evolving LLM Agent for Skill and Knowledge Accumulation in Traffic Simulation</a></li>
@@ -315,6 +333,7 @@
       <li><a href="papers/videoharness-srsi-structured-recursive-self-improvement-for-video-understanding-harness.html">VideoHarness-SRSI: Structured Recursive Self-Improvement for Video Understanding Harness</a></li>
       <li><a href="papers/videorsi-verifiable-self-improvement-for-code-to-video-generation.html">VideoRSI: Verifiable Self-Improvement for Code-to-Video Generation</a></li>
       <li><a href="papers/visplay-self-evolving-vision-language-models-from-images.html">VisPlay: Self-Evolving Vision-Language Models from Images</a></li>
+      <li><a href="papers/waiting-for-g-del-do-self-improving-agents-improve-at-improving.html">Waiting for Gödel: Do Self-Improving Agents Improve at Improving?</a></li>
       <li><a href="papers/when-rules-learn-a-self-evolving-agent-for-legal-case-retrieval.html">When Rules Learn: A Self-Evolving Agent for Legal Case Retrieval</a></li>
       <li><a href="papers/when-should-agents-remember-falsification-gated-self-evolution-for-llm-agents.html">When Should Agents Remember? Falsification-Gated Self-Evolution for LLM Agents</a></li>
       <li><a href="papers/wikiskill-compiling-agent-experience-into-persistent-knowledge-for-skill-evolution.html">WikiSkill: Compiling Agent Experience into Persistent Knowledge for Skill Evolution</a></li>
