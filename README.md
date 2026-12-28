@@ -10,6 +10,31 @@
 
 ## 添加论文
 
+收录一篇新论文走两条工具链，各管一段，不是二选一：
+
+```text
+Paperflow
+  按独立输出规范创建论文 Markdown            ← 元信息提取（外部工具）
+            │
+            ↓
+papers-markdown/*.md
+  Obsidian 中的论文笔记（人工或 Agent 纠错、总结、记录阅读笔记）
+            │       faqs/*.md（独立维护的常见问题）
+            └──────┬──────┘
+                   ↓
+      python3 scripts/sync_papers.py   ← 唯一同步入口：校验 YAML、
+                                         生成 slug、关联 FAQ、写 data/papers.json
+                   ↓
+      python3 scripts/build_pages.py   ← 纯渲染：生成论文页、FAQ 页、sitemap
+```
+
+职责边界：
+
+- **Paperflow**（外部工具）负责抓取论文元信息（标题、作者、arxiv_id、taxonomy 等）写入严格 YAML Front Matter，并生成正文小节模板（`## 摘要`、`## 核心思路` 等，留待人工或 Agent 填写）。输出规范见 [Paperflow Markdown 输出设计](docs/paperflow-markdown-output-design.md)，Paperflow 不输出 JSON/CSV、不生成 slug、不处理 FAQ。
+- **本项目脚本**不负责"收录"，只负责同步和渲染：`scripts/sync_papers.py` 扫描 `papers-markdown/**/*.md`，校验后原子写入 `data/papers.json`；`scripts/build_pages.py` 只读取 `data/papers.json` 渲染 HTML。不要手工直接编辑 `data/papers.json`。
+
+Paperflow 未安装或不可用时，可以手工按 [Paperflow Markdown 输出设计](docs/paperflow-markdown-output-design.md) 的 YAML 字段和模板创建 `papers-markdown/` 下的论文 Markdown，效果与 Paperflow 一致。
+
 每篇论文对应 `papers-markdown/` 目录下的一个 Markdown 文件，由 Paperflow 按 [Paperflow Markdown 输出设计](docs/paperflow-markdown-output-design.md) 创建。元信息位于 YAML Front Matter，`title` 必填；正文中的 `## 摘要` 和 `## 核心思路` 小节分别生成网站上的中文摘要与核心思路。人工或 Agent 可以在 Obsidian 中持续修正 YAML 并补充正文。
 
 同步并本地预览：

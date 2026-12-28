@@ -4,7 +4,8 @@
 职责：
 - 扫描 papers-markdown/**/*.md，严格解析 YAML Front Matter。
 - 提取正文 "## 摘要" / "## 核心思路" 为 abstract_zh / summary_zh。
-- 提取正文笔记小节（## 创新点 / ## 局限性 / ## 下一步工作 / ## 阅读笔记）为 notes。
+- 提取其余正文二级标题小节（## 创新点 / ## 局限性 / 自定义小节等）为 notes。
+- 标题或正文含 <!-- private --> 的小节不发布；重复二级标题报错；非模板小节保留并打印提示。
 - 检查稳定论文标识重复，为每篇论文生成唯一 slug。
 - 扫描 faqs/**/*.md，解析问题并关联到论文。
 - 全部校验成功后原子写入 data/papers.json；任何失败保留旧文件。
@@ -310,10 +311,13 @@ def is_fence_end(line, fence):
     return bool(match and match.group(1)[0] == fence["marker"] and len(match.group(1)) >= fence["length"])
 
 
+PRIVATE_MARKER_RE = re.compile(r"<!--\s*private\s*-->", re.IGNORECASE)
+
+
 def extract_sections(body):
-    """提取独立二级标题小节，返回 {标题: 内容}。代码块中的标题不参与。"""
+    """提取公开的二级标题小节，返回 {标题: 内容}。代码块中的标题与标记 private 的小节不参与，重复标题报错。"""
     sections = {}
-    current_title, buffer, fence = None, [], None
+    current_title, buffer, fence, current_private = None, [], None, False
     for line in body.split("\n"):
         if fence:
             buffer.append(line)
@@ -327,12 +331,22 @@ def extract_sections(body):
             continue
         match = re.match(r"^##[ \t]+(.+?)[ \t]*$", line)
         if match:
-            if current_title is not None:
+            if current_title is not None and not current_private:
+                if current_title in sections:
+                    raise SyncError(f"正文存在重复的二级标题 {current_title!r}")
                 sections[current_title] = "\n".join(buffer)
-            current_title, buffer = match.group(1), []
+            raw_title = match.group(1)
+            current_private = bool(PRIVATE_MARKER_RE.search(raw_title))
+            current_title = PRIVATE_MARKER_RE.sub("", raw_title).strip()
+            buffer = []
         elif current_title is not None:
+            if PRIVATE_MARKER_RE.search(line):
+                current_private = True
+                continue
             buffer.append(line)
-    if current_title is not None:
+    if current_title is not None and not current_private:
+        if current_title in sections:
+            raise SyncError(f"正文存在重复的二级标题 {current_title!r}")
         sections[current_title] = "\n".join(buffer)
     return sections
 
@@ -344,8 +358,12 @@ def clean_section(content):
     return cleaned
 
 
-# 论文笔记小节（Markdown 正文，原样保留进入 papers.json 的 notes 字段）
-NOTE_SECTIONS = ("问题与背景", "主要工作", "创新点", "局限性", "下一步工作", "阅读笔记")
+# 单独映射为 abstract_zh / summary_zh 的小节，其余非空二级标题全部进入 notes
+SUMMARY_SECTION_TITLES = ("摘要", "核心思路")
+# Paperflow 模板内置标题，仅用于识别非模板小节并打印提示，不参与过滤
+TEMPLATE_SECTION_TITLES = SUMMARY_SECTION_TITLES + (
+    "问题与背景", "主要工作", "创新点", "局限性", "下一步工作", "阅读笔记",
+)
 
 
 def clean_note_section(content):
@@ -456,13 +474,16 @@ def parse_paper_markdown(path):
         paper["summary_zh"] = summary_zh
     notes = {}
     for title, section_content in sections.items():
-        if title not in NOTE_SECTIONS:
+        if title in SUMMARY_SECTION_TITLES:
             continue
         content = clean_note_section(section_content)
         if content:
             notes[title] = content
     if notes:
         paper["notes"] = notes
+    extra_titles = [title for title in notes if title not in TEMPLATE_SECTION_TITLES]
+    if extra_titles:
+        print(f"提示: {path.name} 含非模板小节 {extra_titles}，已发布到 notes（加 <!-- private --> 可设为私有）")
     return paper
 
 

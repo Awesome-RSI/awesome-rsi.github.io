@@ -100,6 +100,35 @@ class ParsePaperMarkdownTest(unittest.TestCase):
         self.assertEqual(paper["notes"], {"创新点": "- 不进入网站数据。"})
         self.assertNotIn("repository", paper["collection_metadata"])
 
+    def test_keeps_custom_h2_sections_in_notes(self):
+        paper = parse_paper_markdown(self.write_paper(
+            PAPER_MARKDOWN
+            + "\n## 问题背景\n\n背景内容。\n\n## 如何解决：设计\n\n### 子标题\n\n方案内容。\n"
+            + "\n## 空小节\n\n由人工或 Agent 后续编写。\n"
+        ))
+        self.assertEqual(
+            list(paper["notes"]), ["创新点", "问题背景", "如何解决：设计"]
+        )
+        self.assertEqual(paper["notes"]["问题背景"], "背景内容。")
+        self.assertIn("### 子标题", paper["notes"]["如何解决：设计"])
+
+    def test_skips_private_sections(self):
+        paper = parse_paper_markdown(self.write_paper(
+            '---\ntitle: "T"\n---\n'
+            '\n## 公开小节\n\n保留。\n'
+            '\n## 内部备忘 <!-- private -->\n\n不外发。\n'
+            '\n## 草稿\n\n<!-- private -->\n草稿内容。\n'
+            '\n## 含示例代码\n\n```html\n<!-- private -->\n```\n'
+        ))
+        self.assertEqual(list(paper["notes"]), ["公开小节", "含示例代码"])
+        self.assertIn("<!-- private -->", paper["notes"]["含示例代码"])
+
+    def test_rejects_duplicate_h2_titles(self):
+        with self.assertRaisesRegex(SyncError, "重复"):
+            parse_paper_markdown(self.write_paper(
+                '---\ntitle: "T"\n---\n\n## 创新点\n\n甲。\n\n## 创新点\n\n乙。\n'
+            ))
+
     def test_treats_placeholder_section_as_empty(self):
         paper = parse_paper_markdown(self.write_paper(
             '---\ntitle: "T"\n---\n\n## 摘要\n\n由人工或 Agent 后续编写的中文摘要。Paperflow 不自动覆盖。\n'
